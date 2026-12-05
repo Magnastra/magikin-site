@@ -3,30 +3,35 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0b0b">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Magik Ink Personalizados — Bonecos 3D personalizados sob medida, canecas de cerveja 500 ml, coleção de Natal, miniaturas geek, chaveiros e decoração em impressão 3D.">
+  <meta property="og:title" content="Magik Ink Personalizados — Impressão 3D sob medida">
+  <meta property="og:description" content="Da sua ideia à realidade. Crie seu boneco personalizado, confira nossas canecas de times, coleção de Natal e peças exclusivas em 3D.">
+  <meta property="og:image" content="Imagens/logo att.png">
+  <link rel="icon" type="image/png" href="Imagens/logo att.png">
   <title>Magik Ink Personalizados</title>
-  
+
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4980828806225730"
      crossorigin="anonymous"></script>
 
   <style>
     /* ============================================================
-       MAGIK INK — CORES PRINCIPAIS
-       Preto: #080808 / #111111
-       Dourado: #C9A45C / #E0BD73
-       As cores foram inspiradas diretamente na identidade da logo.
+       MAGIK INK — CORES E IDENTIDADE VISUAL
        ============================================================ */
-
     :root {
       --preto: #080808;
       --preto-2: #111111;
       --preto-3: #181818;
       --dourado: #c9a45c;
       --dourado-claro: #e0bd73;
+      --dourado-suave: rgba(201, 164, 92, .12);
       --texto: #f5f1e8;
       --cinza: #a9a9a9;
       --borda: rgba(201, 164, 92, .28);
+      --borda-suave: rgba(201, 164, 92, .16);
       --whatsapp: #25D366;
+      --verde-ok: #7fd48b;
+      --erro: #e88989;
     }
 
     * {
@@ -42,11 +47,12 @@
     body {
       background: var(--preto);
       color: var(--texto);
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
       overflow-x: hidden;
+      line-height: 1.5;
     }
 
-    button, input {
+    button, input, select, textarea {
       font: inherit;
     }
 
@@ -54,20 +60,23 @@
       cursor: pointer;
     }
 
-    /* ============================================================
-       CABEÇALHO / HERO
-       ============================================================ */
+    [id] {
+      scroll-margin-top: 84px;
+    }
 
+    /* ============================================================
+       HERO
+       ============================================================ */
     .hero {
       position: relative;
       height: 100svh;
-      min-height: 620px;
+      min-height: 600px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       background:
-        radial-gradient(circle at center, rgba(201,164,92,.10), transparent 42%),
+        radial-gradient(circle at center, rgba(201,164,92,.12), transparent 44%),
         #080808;
     }
 
@@ -104,41 +113,87 @@
 
     .hero-title {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(4rem, 12vw, 10.5rem);
+      font-size: clamp(3.8rem, 12vw, 10rem);
       letter-spacing: .06em;
-      line-height: .85;
+      line-height: .88;
       color: var(--dourado-claro);
-      text-shadow: 0 10px 35px rgba(0,0,0,.7);
+      text-shadow: 0 10px 35px rgba(0,0,0,.75);
       font-weight: 700;
     }
 
     .hero-subtitle {
-      margin-top: 22px;
+      margin-top: 20px;
       color: #e5c88d;
       letter-spacing: .25em;
       font-size: clamp(.8rem, 2vw, 1.1rem);
       text-transform: uppercase;
     }
 
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .92rem;
+      text-decoration: none;
+      transition: .2s;
+    }
+
+    .hero-cta-primary {
+      background: var(--dourado);
+      color: #080808;
+      border: 1px solid var(--dourado);
+    }
+
+    .hero-cta-primary:hover {
+      background: var(--dourado-claro);
+      transform: translateY(-2px);
+    }
+
+    .hero-cta-outline {
+      background: rgba(8,8,8,.6);
+      color: var(--dourado-claro);
+      border: 1px solid var(--borda);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-cta-outline:hover {
+      border-color: var(--dourado-claro);
+      background: rgba(201,164,92,.14);
+      transform: translateY(-2px);
+    }
+
     .scroll-hint {
       position: absolute;
       z-index: 2;
-      bottom: 28px;
+      bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       color: var(--dourado-claro);
-      font-size: .78rem;
+      font-size: .74rem;
       letter-spacing: .18em;
       text-transform: uppercase;
       animation: subirDescer 1.8s infinite ease-in-out;
+      text-decoration: none;
     }
 
     .scroll-hint::after {
       content: "↓";
       display: block;
       text-align: center;
-      font-size: 1.4rem;
-      margin-top: 7px;
+      font-size: 1.3rem;
+      margin-top: 5px;
     }
 
     @keyframes subirDescer {
@@ -149,7 +204,6 @@
     /* ============================================================
        BARRA SUPERIOR
        ============================================================ */
-
     .topbar {
       position: fixed;
       z-index: 100;
@@ -161,7 +215,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 18px;
-      background: linear-gradient(to bottom, rgba(0,0,0,.88), rgba(0,0,0,.2));
+      background: linear-gradient(to bottom, rgba(0,0,0,.88), rgba(0,0,0,.15));
       pointer-events: none;
     }
 
@@ -169,23 +223,45 @@
       pointer-events: auto;
     }
 
+    .topbar-brand {
+      font-family: Georgia, serif;
+      color: var(--dourado-claro);
+      letter-spacing: .14em;
+      font-size: .95rem;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(8,8,8,.72);
+      border: 1px solid var(--borda-suave);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity .25s, transform .25s;
+    }
+
+    .topbar-brand.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .menu-btn,
     .cart-btn {
       width: 48px;
       height: 48px;
       border: 1px solid var(--borda);
-      background: rgba(8,8,8,.78);
+      background: rgba(8,8,8,.82);
       color: var(--dourado-claro);
       border-radius: 50%;
       display: grid;
       place-items: center;
       backdrop-filter: blur(8px);
       transition: .2s;
+      font-size: 1.15rem;
     }
 
     .menu-btn:hover,
     .cart-btn:hover {
-      border-color: var(--dourado);
+      border-color: var(--dourado-claro);
       transform: translateY(-2px);
     }
 
@@ -211,8 +287,8 @@
       position: absolute;
       top: -3px;
       right: -2px;
-      min-width: 20px;
-      height: 20px;
+      min-width: 21px;
+      height: 21px;
       padding: 0 5px;
       border-radius: 20px;
       background: var(--dourado);
@@ -221,17 +297,21 @@
       font-weight: 800;
       display: grid;
       place-items: center;
+      transition: transform .2s;
+    }
+
+    .cart-count.bump {
+      transform: scale(1.3);
     }
 
     /* ============================================================
        MENU LATERAL
        ============================================================ */
-
     .menu-backdrop {
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(0,0,0,.66);
+      background: rgba(0,0,0,.68);
       opacity: 0;
       visibility: hidden;
       transition: .25s;
@@ -244,14 +324,15 @@
       left: 0;
       height: 100%;
       width: min(350px, 88vw);
-      padding: 90px 28px 28px;
+      padding: 78px 26px 28px;
       background:
-        linear-gradient(160deg, rgba(201,164,92,.08), transparent 35%),
+        linear-gradient(160deg, rgba(201,164,92,.09), transparent 35%),
         #0c0c0c;
       border-right: 1px solid var(--borda);
       transform: translateX(-105%);
       transition: transform .3s ease;
-      box-shadow: 20px 0 70px rgba(0,0,0,.45);
+      box-shadow: 20px 0 70px rgba(0,0,0,.5);
+      overflow-y: auto;
     }
 
     .menu-backdrop.open {
@@ -265,33 +346,49 @@
 
     .menu-close {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      background: transparent;
-      border: 0;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--borda-suave);
       color: var(--dourado-claro);
-      font-size: 28px;
+      font-size: 24px;
+      display: grid;
+      place-items: center;
     }
 
     .side-menu h2 {
       color: var(--dourado-claro);
       font-family: Georgia, serif;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .side-menu p {
       color: var(--cinza);
-      font-size: .9rem;
-      margin-bottom: 26px;
+      font-size: .88rem;
+      margin-bottom: 20px;
+    }
+
+    .side-menu-group {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      color: var(--dourado);
+      margin: 18px 0 6px;
     }
 
     .side-menu a {
-      display: block;
-      padding: 15px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
       color: var(--texto);
       text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,.07);
+      border-bottom: 1px solid rgba(255,255,255,.06);
       transition: .2s;
+      font-size: .95rem;
     }
 
     .side-menu a:hover {
@@ -300,66 +397,292 @@
     }
 
     /* ============================================================
-       CONTEÚDO
+       SEÇÕES E INTRO
        ============================================================ */
-
     .section {
-      width: min(1180px, 92%);
+      width: min(1200px, 92%);
       margin: 0 auto;
-      padding: 90px 0;
+      padding: 80px 0;
     }
 
     .intro {
       text-align: center;
-      max-width: 720px;
-      margin: 0 auto 60px;
+      max-width: 740px;
+      margin: 0 auto 48px;
     }
 
     .eyebrow {
       color: var(--dourado);
       font-size: .78rem;
-      letter-spacing: .25em;
+      letter-spacing: .24em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      font-weight: 700;
     }
 
-    .intro h2 {
+    .intro h2,
+    .section-heading h2 {
       font-family: Georgia, serif;
-      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-size: clamp(1.9rem, 4.5vw, 3.1rem);
       color: #f0d49a;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      line-height: 1.15;
     }
 
-    .intro p {
+    .intro p,
+    .section-heading p {
       color: var(--cinza);
       line-height: 1.7;
     }
 
-    /* ============================================================
-       CATEGORIAS
-       ============================================================ */
-
-    .categories {
-      display: flex;
-      gap: 9px;
-      overflow-x: auto;
-      padding: 4px 0 16px;
-      scrollbar-width: none;
-      margin-bottom: 38px;
+    .section-heading {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 36px;
     }
 
-    .categories::-webkit-scrollbar {
-      display: none;
+    /* ============================================================
+       DESTAQUES DA LOJA (3 ITENS)
+       ============================================================ */
+    .featured-section {
+      margin-bottom: 72px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .featured-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background:
+        linear-gradient(155deg, rgba(201,164,92,.14), rgba(201,164,92,.02) 45%),
+        #111111;
+      border: 1px solid rgba(201,164,92,.45);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 22px 60px rgba(0,0,0,.42), 0 0 0 1px rgba(201,164,92,.08) inset;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .featured-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--dourado-claro);
+      box-shadow: 0 26px 68px rgba(0,0,0,.55), 0 0 24px rgba(201,164,92,.14);
+    }
+
+    .featured-ribbon {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      background: linear-gradient(135deg, #e0bd73, #b58939);
+      color: #080808;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.45);
+    }
+
+    .featured-media {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #090909;
+      overflow: hidden;
+    }
+
+    .featured-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform .35s ease;
+    }
+
+    .featured-card:hover .featured-media img {
+      transform: scale(1.03);
+    }
+
+    .featured-media.contain-fit img {
+      object-fit: contain;
+      padding: 44px 8px 8px;
+    }
+
+    .featured-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .featured-tag {
+      color: var(--dourado);
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .featured-body h3 {
+      font-family: Georgia, serif;
+      color: #f5dfb0;
+      font-size: 1.38rem;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .featured-body p {
+      color: #b7b3aa;
+      font-size: .9rem;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .featured-price {
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .featured-price small {
+      display: block;
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--dourado-claro);
+      margin-bottom: 2px;
+    }
+
+    .featured-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       BENEFÍCIOS / AVISOS / CEP
+       ============================================================ */
+    .store-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 16px;
+      margin-bottom: 26px;
+      align-items: stretch;
+    }
+
+    .envio-card {
+      padding: 18px 20px;
+      border: 1px solid var(--borda-suave);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(201,164,92,.09), transparent 55%),
+        #0f0f0f;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .envio-card strong {
+      color: var(--dourado-claro);
+      font-size: 1rem;
+    }
+
+    .envio-card span {
+      color: #b5b5b5;
+      font-size: .88rem;
+      line-height: 1.5;
+    }
+
+    .cep-box {
+      padding: 18px 20px;
+      border: 1px solid var(--borda-suave);
+      border-radius: 16px;
+      background: #0f0f0f;
+    }
+
+    .cep-box h4 {
+      margin: 0 0 4px;
+      color: var(--dourado-claro);
+      font-size: .96rem;
+    }
+
+    .aviso-sp {
+      font-size: .82rem;
+      color: #9e9e9e;
+      margin-bottom: 10px;
+    }
+
+    .cep-linha {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cep-linha input {
+      flex: 1;
+      min-width: 0;
+      background: #141414;
+      border: 1px solid #2d2d2d;
+      color: #eee;
+      border-radius: 10px;
+      padding: 10px 13px;
+      outline: none;
+    }
+
+    .cep-linha input:focus {
+      border-color: var(--dourado);
+    }
+
+    .cep-status {
+      font-size: .84rem;
+      margin-top: 8px;
+      color: #aaa;
+      min-height: 1.2em;
+    }
+
+    .cep-status.ok { color: var(--verde-ok); }
+    .cep-status.erro { color: var(--erro); }
+
+    /* ============================================================
+       CATEGORIAS E CONTROLES DA LOJA
+       ============================================================ */
+    .categories {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 4px 0 12px;
+      margin-bottom: 16px;
     }
 
     .category-btn {
       flex: 0 0 auto;
       border: 1px solid var(--borda);
       background: #101010;
-      color: #d9d9d9;
-      padding: 10px 16px;
+      color: #dcdcdc;
+      padding: 9px 15px;
       border-radius: 999px;
+      font-size: .88rem;
       transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .category-btn .cat-count {
+      font-size: .74rem;
+      opacity: .72;
+      background: rgba(255,255,255,.07);
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
     .category-btn.active,
@@ -367,12 +690,75 @@
       color: #090909;
       background: var(--dourado);
       border-color: var(--dourado);
+      font-weight: 700;
+    }
+
+    .category-btn.active .cat-count,
+    .category-btn:hover .cat-count {
+      background: rgba(0,0,0,.18);
+      opacity: 1;
+    }
+
+    .loja-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0 16px;
+    }
+
+    .loja-controles input,
+    .loja-controles select {
+      background: #111;
+      border: 1px solid #2b2b2b;
+      color: #eee;
+      border-radius: 12px;
+      padding: 12px 14px;
+      outline: none;
+    }
+
+    .loja-controles input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .loja-controles input:focus,
+    .loja-controles select:focus {
+      border-color: var(--dourado);
+    }
+
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: #9e9e9e;
+      font-size: .86rem;
+    }
+
+    .clear-filters-btn {
+      background: transparent;
+      border: 1px solid var(--borda);
+      color: var(--dourado-claro);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: .8rem;
+      display: none;
+    }
+
+    .clear-filters-btn.visible {
+      display: inline-block;
+    }
+
+    .clear-filters-btn:hover {
+      background: var(--dourado-suave);
     }
 
     /* ============================================================
-       PRODUTOS
+       GRADE DE PRODUTOS
        ============================================================ */
-
     .products-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -380,13 +766,21 @@
     }
 
     .product-card {
+      display: flex;
+      flex-direction: column;
       background:
-        linear-gradient(145deg, rgba(201,164,92,.06), transparent 35%),
+        linear-gradient(145deg, rgba(201,164,92,.06), transparent 36%),
         #111111;
       border: 1px solid rgba(201,164,92,.18);
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 18px 55px rgba(0,0,0,.26);
+      box-shadow: 0 18px 50px rgba(0,0,0,.28);
+      transition: transform .2s ease, border-color .2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(201,164,92,.38);
     }
 
     .product-images {
@@ -401,7 +795,67 @@
       height: 100%;
       display: block;
       object-fit: cover;
-      transition: opacity .2s;
+      transition: opacity .2s ease;
+    }
+
+    .product-images.contain-fit img {
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 4;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .card-badge {
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(8,8,8,.82);
+      color: var(--dourado-claro);
+      border: 1px solid var(--borda);
+      backdrop-filter: blur(6px);
+    }
+
+    .card-badge.gold {
+      background: var(--dourado);
+      color: #080808;
+      border-color: var(--dourado);
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(8,8,8,.72);
+      color: #eee;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+      transition: .2s;
+    }
+
+    .fav-btn:hover,
+    .fav-btn.active {
+      border-color: var(--dourado);
+      color: #ff6b7a;
+      transform: scale(1.06);
     }
 
     .image-arrow {
@@ -409,16 +863,22 @@
       z-index: 3;
       top: 50%;
       transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1px solid rgba(255,255,255,.2);
-      background: rgba(0,0,0,.62);
+      background: rgba(0,0,0,.64);
       color: white;
       display: grid;
       place-items: center;
       font-size: 20px;
       backdrop-filter: blur(4px);
+      transition: .15s;
+    }
+
+    .image-arrow:hover {
+      background: rgba(201,164,92,.85);
+      color: #080808;
     }
 
     .image-arrow.prev { left: 10px; }
@@ -426,12 +886,15 @@
 
     .dots {
       position: absolute;
-      bottom: 12px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       gap: 6px;
       z-index: 3;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.45);
     }
 
     .dot {
@@ -439,8 +902,9 @@
       height: 7px;
       border-radius: 50%;
       border: 0;
-      background: rgba(255,255,255,.5);
+      background: rgba(255,255,255,.45);
       padding: 0;
+      transition: .15s;
     }
 
     .dot.active {
@@ -450,6 +914,9 @@
 
     .product-info {
       padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
     }
 
     .product-category {
@@ -457,43 +924,126 @@
       text-transform: uppercase;
       letter-spacing: .12em;
       font-size: .68rem;
-      margin-bottom: 7px;
+      margin-bottom: 6px;
+      font-weight: 700;
     }
 
     .product-name {
       font-family: Georgia, serif;
       color: #f1d79e;
-      font-size: 1.35rem;
-      margin-bottom: 7px;
+      font-size: 1.24rem;
+      margin-bottom: 6px;
+      line-height: 1.25;
     }
 
     .product-description {
       color: #aaa;
-      font-size: .9rem;
-      line-height: 1.55;
-      min-height: 44px;
+      font-size: .88rem;
+      line-height: 1.5;
       margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .spec-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: .75rem;
+      color: #d9c496;
+      background: rgba(201,164,92,.09);
+      border: 1px solid rgba(201,164,92,.22);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .atacado-box {
+      background: rgba(201,164,92,.08);
+      border: 1px solid rgba(201,164,92,.28);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 12px;
+      font-size: .78rem;
+      color: #e7cf9a;
+      line-height: 1.45;
+    }
+
+    .atacado-box strong {
+      display: block;
+      color: var(--dourado-claro);
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      margin-bottom: 2px;
+    }
+
+    .size-selector {
+      margin: 0 0 12px;
+      text-align: left;
+    }
+
+    .size-selector label {
+      display: block;
+      color: var(--dourado-claro);
+      font-size: .74rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .size-selector select {
+      width: 100%;
+      min-height: 42px;
+      padding: 0 11px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      background: #0b0b0b;
+      color: #f5f1e8;
+      outline: none;
+      font-size: .88rem;
+    }
+
+    .size-selector select:focus {
+      border-color: var(--dourado-claro);
     }
 
     .product-price {
       color: white;
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 800;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+
+    .product-price small {
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--cinza);
+      margin-right: 4px;
     }
 
     .product-actions {
       display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    .product-actions.single-col {
       grid-template-columns: 1fr;
-      gap: 9px;
     }
 
     .btn {
       border: 1px solid var(--dourado);
-      min-height: 45px;
+      min-height: 43px;
+      padding: 0 14px;
       border-radius: 10px;
       font-weight: 700;
+      font-size: .88rem;
       transition: .2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
     }
 
     .btn-cart {
@@ -506,52 +1056,241 @@
       transform: translateY(-1px);
     }
 
-    .btn-custom {
+    .btn-custom,
+    .btn-loja {
       background: transparent;
       color: var(--dourado-claro);
+      border: 1px solid var(--borda);
     }
 
-    .btn-custom:hover {
-      background: rgba(201,164,92,.10);
+    .btn-custom:hover,
+    .btn-loja:hover {
+      background: rgba(201,164,92,.12);
+      border-color: var(--dourado-claro);
+    }
+
+    .btn-full {
+      grid-column: 1 / -1;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      border: 1px dashed var(--borda);
+      border-radius: 18px;
+      background: #0e0e0e;
+    }
+
+    .empty-state h3 {
+      font-family: Georgia, serif;
+      color: var(--dourado-claro);
+      margin-bottom: 8px;
+    }
+
+    .empty-state p {
+      color: var(--cinza);
+      margin-bottom: 18px;
     }
 
     /* ============================================================
-       TAMANHOS DOS PRODUTOS
+       PAGINAÇÃO
        ============================================================ */
-
-    .size-selector {
-      margin: 14px 0;
-      text-align: left;
+    .paginacao {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 34px 0 10px;
+      flex-wrap: wrap;
     }
 
-    .size-selector label {
-      display: block;
-      color: var(--dourado-claro);
-      font-size: .78rem;
-      font-weight: 700;
-      margin-bottom: 7px;
-      text-transform: uppercase;
-      letter-spacing: .08em;
-    }
-
-    .size-selector select {
-      width: 100%;
-      min-height: 44px;
-      padding: 0 12px;
+    .paginacao button {
       border: 1px solid var(--borda);
+      background: #111;
+      color: #eee;
       border-radius: 10px;
-      background: #0b0b0b;
-      color: #f5f1e8;
-      outline: none;
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      font-weight: 700;
+      transition: .2s;
     }
 
-    .size-selector select:focus {
+    .paginacao button:hover:not(:disabled),
+    .paginacao button.active {
+      background: var(--dourado);
+      color: #080808;
       border-color: var(--dourado);
     }
 
+    .paginacao button:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    .pagina-info {
+      font-size: .86rem;
+      color: #aaa;
+      padding: 0 6px;
+    }
+
+    /* ============================================================
+       ÁREA DE PERSONALIZAÇÃO — CARDÁPIO DE PREÇOS BONECOS 3D
+       ============================================================ */
+    .custom-box {
+      margin-top: 76px;
+      border: 1px solid rgba(201,164,92,.38);
+      border-radius: 24px;
+      padding: clamp(24px, 4.5vw, 48px);
+      background:
+        radial-gradient(circle at 90% 8%, rgba(201,164,92,.14), transparent 34%),
+        radial-gradient(circle at 10% 92%, rgba(201,164,92,.08), transparent 34%),
+        #0f0f0f;
+    }
+
+    .custom-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 34px;
+    }
+
+    .custom-header h2 {
+      color: #f0d49a;
+      font-family: Georgia, serif;
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .custom-header p {
+      color: var(--cinza);
+      line-height: 1.7;
+    }
+
+    .custom-layout {
+      display: grid;
+      grid-template-columns: .95fr 1.15fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .custom-menu-preview {
+      background: #0a0a0a;
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .custom-menu-preview img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+
+    .custom-menu-preview img:hover {
+      transform: scale(1.015);
+    }
+
+    .custom-menu-caption {
+      margin-top: 10px;
+      font-size: .82rem;
+      color: var(--dourado-claro);
+    }
+
+    .custom-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      text-align: left;
+    }
+
+    .pillar-item {
+      background: #131313;
+      border: 1px solid rgba(201,164,92,.18);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .pillar-item strong {
+      display: block;
+      color: var(--dourado-claro);
+      font-size: .78rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .pillar-item span {
+      font-size: .78rem;
+      color: #b0b0b0;
+      line-height: 1.4;
+      display: block;
+    }
+
+    .price-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .price-tier {
+      text-align: left;
+      background: #141414;
+      border: 1px solid rgba(201,164,92,.22);
+      border-radius: 13px;
+      padding: 12px 14px;
+      color: var(--texto);
+      transition: .2s;
+    }
+
+    .price-tier:hover,
+    .price-tier.selected {
+      border-color: var(--dourado-claro);
+      background: rgba(201,164,92,.12);
+      box-shadow: 0 0 0 1px rgba(201,164,92,.25);
+    }
+
+    .price-tier.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .price-tier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .price-tier-name {
+      font-weight: 700;
+      font-size: .92rem;
+      color: #f3dfb3;
+    }
+
+    .price-tier-val {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .price-tier-note {
+      font-size: .76rem;
+      color: #a4a4a4;
+      line-height: 1.35;
+    }
+
     .custom-request {
-      width: min(720px, 100%);
-      margin: 22px auto 0;
+      background: #0b0b0b;
+      border: 1px solid var(--borda-suave);
+      border-radius: 16px;
+      padding: 18px;
       text-align: left;
     }
 
@@ -559,102 +1298,81 @@
       display: block;
       color: var(--dourado-claro);
       font-weight: 700;
-      margin-bottom: 8px;
+      font-size: .85rem;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
     }
 
+    .custom-request select,
     .custom-request textarea {
       width: 100%;
-      min-height: 120px;
-      resize: vertical;
-      padding: 13px;
+      padding: 12px 13px;
       border: 1px solid var(--borda);
-      border-radius: 12px;
-      background: #0b0b0b;
+      border-radius: 11px;
+      background: #121212;
       color: #f5f1e8;
       outline: none;
     }
 
-    .custom-request textarea:focus {
-      border-color: var(--dourado);
+    .custom-request textarea {
+      min-height: 104px;
+      resize: vertical;
+      margin-bottom: 12px;
     }
 
-    .custom-request .custom-size {
-      margin-top: 12px;
-      width: 100%;
+    .custom-request select {
       min-height: 44px;
-      padding: 0 12px;
-      border: 1px solid var(--borda);
-      border-radius: 10px;
-      background: #0b0b0b;
-      color: #f5f1e8;
+      margin-bottom: 14px;
     }
 
-    .custom-request .custom-send {
-      margin-top: 12px;
-      width: 100%;
+    .custom-request textarea:focus,
+    .custom-request select:focus {
+      border-color: var(--dourado-claro);
+    }
+
+    .custom-form-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .custom-send {
       min-height: 48px;
+      padding: 10px 14px;
       border: 0;
       border-radius: 11px;
       background: var(--dourado);
       color: #080808;
       font-weight: 900;
-      cursor: pointer;
+      transition: .2s;
     }
 
-    .custom-request .custom-send:hover {
+    .custom-send:hover {
       background: var(--dourado-claro);
     }
 
-    /* ============================================================
-       PERSONALIZAÇÃO
-       ============================================================ */
-
-    .custom-box {
-      margin-top: 70px;
-      border: 1px solid var(--borda);
-      border-radius: 24px;
-      padding: clamp(25px, 5vw, 55px);
-      background:
-        radial-gradient(circle at 90% 10%, rgba(201,164,92,.13), transparent 30%),
-        #101010;
-      text-align: center;
-    }
-
-    .custom-box h2 {
-      color: #f0d49a;
-      font-family: Georgia, serif;
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      margin-bottom: 12px;
-    }
-
-    .custom-box p {
-      color: var(--cinza);
-      line-height: 1.7;
-      max-width: 650px;
-      margin: 0 auto 22px;
-    }
-
-    .custom-big-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--dourado);
-      color: #080808;
-      border: 0;
-      border-radius: 12px;
-      padding: 14px 22px;
+    .custom-add-cart {
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid var(--dourado);
+      border-radius: 11px;
+      background: transparent;
+      color: var(--dourado-claro);
       font-weight: 800;
-      text-decoration: none;
+      transition: .2s;
+    }
+
+    .custom-add-cart:hover {
+      background: rgba(201,164,92,.14);
     }
 
     /* ============================================================
        RODAPÉ
        ============================================================ */
-
     footer {
-      border-top: 1px solid rgba(201,164,92,.16);
-      padding: 55px 20px 35px;
+      border-top: 1px solid rgba(201,164,92,.18);
+      padding: 55px 20px 38px;
       text-align: center;
       background: #050505;
     }
@@ -664,7 +1382,7 @@
       font-family: Georgia, serif;
       font-size: 1.8rem;
       letter-spacing: .12em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     footer p {
@@ -678,10 +1396,13 @@
       text-decoration: none;
     }
 
-    /* ============================================================
-       WHATSAPP FLUTUANTE
-       ============================================================ */
+    footer a:hover {
+      text-decoration: underline;
+    }
 
+    /* ============================================================
+       WHATSAPP FLUTUANTE E TOAST
+       ============================================================ */
     .whatsapp-float {
       position: fixed;
       z-index: 120;
@@ -695,25 +1416,61 @@
       display: grid;
       place-items: center;
       text-decoration: none;
-      box-shadow: 0 8px 28px rgba(0,0,0,.45);
+      box-shadow: 0 8px 28px rgba(0,0,0,.48);
       font-weight: 900;
-      font-size: 24px;
+      font-size: 25px;
       transition: .2s;
     }
 
     .whatsapp-float:hover {
-      transform: scale(1.07);
+      transform: scale(1.08);
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 300;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      background: #141414;
+      color: var(--texto);
+      border: 1px solid var(--dourado);
+      border-radius: 999px;
+      padding: 12px 20px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.6);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: .9rem;
+      transition: transform .28s ease, opacity .28s ease;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .toast button {
+      background: var(--dourado);
+      color: #080808;
+      border: 0;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 800;
+      font-size: .78rem;
+      white-space: nowrap;
     }
 
     /* ============================================================
        CARRINHO LATERAL
        ============================================================ */
-
     .cart-backdrop {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(0,0,0,.65);
+      background: rgba(0,0,0,.68);
       opacity: 0;
       visibility: hidden;
       transition: .25s;
@@ -730,7 +1487,7 @@
       right: 0;
       top: 0;
       height: 100%;
-      width: min(430px, 94vw);
+      width: min(440px, 95vw);
       background: #0c0c0c;
       border-left: 1px solid var(--borda);
       transform: translateX(105%);
@@ -744,7 +1501,7 @@
     }
 
     .cart-head {
-      padding: 22px;
+      padding: 20px 22px;
       border-bottom: 1px solid rgba(255,255,255,.08);
       display: flex;
       align-items: center;
@@ -761,12 +1518,13 @@
       border: 0;
       color: #aaa;
       font-size: 28px;
+      line-height: 1;
     }
 
     .cart-items {
       flex: 1;
       overflow-y: auto;
-      padding: 18px;
+      padding: 16px 20px;
     }
 
     .empty-cart {
@@ -780,7 +1538,7 @@
       grid-template-columns: 64px 1fr auto;
       gap: 12px;
       align-items: center;
-      padding: 12px 0;
+      padding: 13px 0;
       border-bottom: 1px solid rgba(255,255,255,.07);
     }
 
@@ -794,36 +1552,79 @@
 
     .cart-item h3 {
       font-size: .92rem;
-      color: #eee;
-      margin-bottom: 5px;
+      color: #f0e6d2;
+      margin-bottom: 3px;
+      line-height: 1.3;
     }
 
     .cart-item p {
       font-size: .8rem;
-      color: #999;
+      color: #a6a6a6;
+    }
+
+    .cart-discount-tag {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--verde-ok);
+      background: rgba(127,212,139,.12);
+      border: 1px solid rgba(127,212,139,.3);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .cart-qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .cart-qty button {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--borda);
+      background: #161616;
+      color: var(--dourado-claro);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .cart-qty span {
+      min-width: 22px;
+      text-align: center;
+      font-size: .88rem;
+      font-weight: 700;
     }
 
     .remove-item {
       background: transparent;
       border: 0;
-      color: #b77;
-      font-size: 18px;
+      color: #c88;
+      font-size: 20px;
+      padding: 4px;
     }
 
     .cart-footer {
-      padding: 18px;
+      padding: 18px 20px;
       border-top: 1px solid rgba(255,255,255,.08);
+      background: #090909;
     }
 
     .cart-total {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       margin-bottom: 14px;
-      font-size: 1.1rem;
+      font-size: 1.12rem;
     }
 
     .cart-total strong {
       color: var(--dourado-claro);
+      font-size: 1.25rem;
     }
 
     .send-order {
@@ -834,6 +1635,8 @@
       background: var(--dourado);
       color: #080808;
       font-weight: 900;
+      font-size: .95rem;
+      transition: .2s;
     }
 
     .send-order:hover {
@@ -841,8 +1644,91 @@
     }
 
     /* ============================================================
-       AMPLIAR FOTO DO PRODUTO
+       MODAL DE DETALHES DO PRODUTO & ZOOM DE IMAGEM
        ============================================================ */
+    .modal-produto {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.82);
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-produto.aberto {
+      display: flex;
+    }
+
+    .modal-produto-card {
+      width: min(820px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #101010;
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0,0,0,.7);
+    }
+
+    .fechar-modal-produto {
+      position: absolute;
+      right: 14px;
+      top: 14px;
+      background: #161616;
+      border: 1px solid var(--borda);
+      color: #fff;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 22px;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+    }
+
+    .modal-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .modal-main-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #080808;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-thumbs img {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: .7;
+      transition: .15s;
+    }
+
+    .modal-thumbs img.active,
+    .modal-thumbs img:hover {
+      border-color: var(--dourado);
+      opacity: 1;
+    }
 
     .image-zoom {
       cursor: pointer;
@@ -856,7 +1742,7 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(0,0,0,.88);
+      background: rgba(0,0,0,.92);
       cursor: pointer;
     }
 
@@ -876,152 +1762,101 @@
 
     .image-modal-close {
       position: absolute;
-      top: 15px;
-      right: 22px;
+      top: 16px;
+      right: 20px;
       width: 46px;
       height: 46px;
       border: 1px solid rgba(255,255,255,.25);
       border-radius: 50%;
-      background: rgba(0,0,0,.55);
+      background: rgba(0,0,0,.65);
       color: white;
-      font-size: 32px;
+      font-size: 30px;
       line-height: 1;
-      cursor: pointer;
+      display: grid;
+      place-items: center;
     }
 
     .image-modal-close:hover {
-      background: rgba(201,164,92,.25);
+      background: rgba(201,164,92,.28);
       border-color: var(--dourado);
     }
 
     /* ============================================================
        RESPONSIVO
        ============================================================ */
-
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .featured-grid,
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+
+      .custom-layout,
+      .store-meta-grid,
+      .modal-detail-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
-    @media (max-width: 620px) {
+    @media (max-width: 640px) {
       .hero {
-        min-height: 560px;
+        min-height: 550px;
       }
 
       .hero-title {
-        font-size: clamp(3.4rem, 17vw, 6.2rem);
+        font-size: clamp(3.1rem, 16vw, 5.8rem);
         letter-spacing: .025em;
       }
 
       .hero-subtitle {
-        font-size: .68rem;
+        font-size: .72rem;
         letter-spacing: .16em;
       }
 
-      .products-grid {
+      .featured-grid,
+      .products-grid,
+      .price-menu-grid,
+      .custom-pillars,
+      .custom-form-actions {
         grid-template-columns: 1fr;
-        gap: 18px;
       }
 
       .section {
-        padding: 65px 0;
+        padding: 58px 0;
       }
 
-      .intro {
-        margin-bottom: 35px;
+      .loja-controles {
+        display: grid;
+        grid-template-columns: 1fr;
       }
 
-      .product-images {
-        aspect-ratio: 1 / 1;
+      .loja-controles input,
+      .loja-controles select {
+        width: 100%;
+      }
+
+      .cep-linha {
+        flex-direction: column;
+      }
+
+      .topbar-brand {
+        font-size: .82rem;
+        padding: 6px 12px;
       }
     }
-  
-/* ===== MAGIK INK — melhorias de navegação ===== */
-.loja-controles{
-  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
-  margin:18px 0 24px;
-}
-.loja-controles input,.loja-controles select{
-  background:#111;border:1px solid #2a2a2a;color:#eee;border-radius:12px;
-  padding:12px 14px;outline:none;
-}
-.loja-controles input{flex:1;min-width:210px}
-.loja-controles input:focus,.loja-controles select:focus{border-color:#c9a24a}
-.paginacao{
-  display:flex;justify-content:center;align-items:center;gap:12px;margin:28px 0;
-}
-.paginacao button,.btn-loja{
-  border:1px solid #333;background:#111;color:#eee;border-radius:10px;
-  padding:9px 14px;cursor:pointer;
-}
-.paginacao button:hover,.btn-loja:hover{border-color:#c9a24a}
-.paginacao button:disabled{opacity:.35;cursor:not-allowed}
-.pagina-info{font-size:13px;color:#aaa}
-.badge-produto{
-  display:inline-block;font-size:11px;padding:5px 8px;border-radius:20px;
-  background:#171717;color:#c9a24a;border:1px solid #333;margin-bottom:6px;
-}
-.produto-acoes{display:flex;gap:7px;margin-top:8px}
-.produto-acoes button{flex:1}
-.modal-produto{
-  position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9998;
-  display:none;align-items:center;justify-content:center;padding:18px;
-}
-.modal-produto.aberto{display:flex}
-.modal-produto-card{
-  width:min(760px,100%);max-height:90vh;overflow:auto;background:#101010;
-  border:1px solid #292929;border-radius:18px;padding:20px;position:relative;
-}
-.modal-produto-card img{width:100%;max-height:430px;object-fit:contain;border-radius:12px}
-.fechar-modal-produto{
-  position:absolute;right:14px;top:10px;background:#111;border:1px solid #333;
-  color:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:20px;
-}
-.cep-box{
-  margin:16px 0;padding:16px;border:1px solid #292929;border-radius:14px;background:#0d0d0d;
-}
-.cep-box h4{margin:0 0 8px;color:#c9a24a}
-.cep-linha{display:flex;gap:8px}
-.cep-linha input{flex:1;min-width:0}
-.cep-linha button{white-space:nowrap}
-.cep-status{font-size:13px;margin-top:9px;color:#aaa}
-.cep-status.ok{color:#8fd18f}.cep-status.erro{color:#e88989}
-.endereco-box{display:none;margin-top:12px}
-.endereco-box.aberto{display:block}
-.endereco-box input{width:100%;box-sizing:border-box;margin:5px 0}
-.aviso-sp{
-  font-size:12px;color:#999;margin-top:8px;line-height:1.4
-}
-.envio-aviso{
-  width:100%;
-  margin:0 0 22px;
-  padding:10px 14px;
-  border:1px solid rgba(201,164,92,.16);
-  border-radius:10px;
-  background:rgba(201,164,92,.045);
-  color:#aaa;
-  font-size:13px;
-  text-align:center;
-}
-@media(max-width:600px){
-  .loja-controles{display:grid;grid-template-columns:1fr}
-  .loja-controles input,.loja-controles select{width:100%;box-sizing:border-box}
-  .cep-linha{flex-direction:column}
-}
-
-</style>
+  </style>
 </head>
 
 <body>
 
   <!-- ============================================================
-       MENU SUPERIOR
+       BARRA SUPERIOR
        ============================================================ -->
   <header class="topbar">
     <button class="menu-btn" id="openMenu" aria-label="Abrir menu">
       <span class="menu-icon"><span></span><span></span><span></span></span>
     </button>
+
+    <a href="#inicio" class="topbar-brand" id="topbarBrand">MAGIK INK</a>
 
     <div class="cart-wrap">
       <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">
@@ -1033,33 +1868,34 @@
 
   <!-- ============================================================
        MENU LATERAL
-
-       PARA ADICIONAR UM MENU:
-       1. Copie uma linha <a ...> existente.
-       2. Troque o href pelo ID da seção.
-       3. Troque o texto.
-
-       PARA DIMINUIR/REMOVER UM MENU:
-       Apague a linha <a ...> correspondente.
        ============================================================ -->
   <div class="menu-backdrop" id="menuBackdrop"></div>
 
-  <aside class="side-menu" id="sideMenu">
+  <aside class="side-menu" id="sideMenu" aria-label="Menu de navegação">
     <button class="menu-close" id="closeMenu" aria-label="Fechar menu">×</button>
 
     <h2>MAGIK INK</h2>
-    <p>Personalizados</p>
+    <p>Personalizados em 3D</p>
 
+    <div class="side-menu-group">Navegação</div>
     <a href="#inicio">Início</a>
+    <a href="#destaques">★ Destaques da Loja</a>
+    <a href="#personalizacao">✨ Faça seu Boneco Personalizado</a>
+
+    <div class="side-menu-group">Categorias</div>
     <a href="#produtos" data-category="Todos">Todos os produtos</a>
-    <a href="#produtos" data-category="Miniaturas">Miniaturas</a>
-    <a href="#produtos" data-category="Geek">Geek</a>
-    <a href="#produtos" data-category="Canecas">Canecas</a>
-    <a href="#produtos" data-category="Chaveiros">Chaveiros</a>
     <a href="#produtos" data-category="Personalizados">Personalizados</a>
+    <a href="#produtos" data-category="Canecas">Canecas de Cerveja 500 ml</a>
+    <a href="#produtos" data-category="Natal">Coleção de Natal</a>
+    <a href="#produtos" data-category="Brinquedos & Gadgets">Brinquedos & Gadgets</a>
+    <a href="#produtos" data-category="Personagens & Miniaturas">Personagens & Miniaturas</a>
+    <a href="#produtos" data-category="Geek & Colecionáveis">Geek & Colecionáveis</a>
+    <a href="#produtos" data-category="Chaveiros">Chaveiros</a>
     <a href="#produtos" data-category="Decoração">Decoração</a>
-    <a href="#personalizacao">Personalize seu produto</a>
-    <a href="#contato">Contato</a>
+    <a href="#produtos" data-category="Favoritos">♥ Meus Favoritos</a>
+
+    <div class="side-menu-group">Atendimento</div>
+    <a href="#contato">Contato & Instagram</a>
   </aside>
 
   <!-- ============================================================
@@ -1073,119 +1909,149 @@
       <div class="hero-content" id="heroContent">
         <h1 class="hero-title">MAGIK INK</h1>
         <p class="hero-subtitle">Personalizados</p>
+
+        <div class="hero-actions">
+          <a href="#destaques" class="hero-cta hero-cta-primary">Ver Destaques</a>
+          <a href="#personalizacao" class="hero-cta hero-cta-outline">Crie seu Boneco 3D</a>
+        </div>
       </div>
 
-      <div class="scroll-hint">Role para descobrir</div>
+      <a href="#destaques" class="scroll-hint" aria-label="Rolar para ver destaques">Role para descobrir</a>
     </section>
 
-    <!-- ============================================================
-         APRESENTAÇÃO
-         ============================================================ -->
     <section class="section">
+      <!-- ============================================================
+           APRESENTAÇÃO
+           ============================================================ -->
       <div class="intro">
         <div class="eyebrow">Magik Ink Personalizados</div>
         <h2>Da sua ideia à realidade.</h2>
         <p>
-          Criamos peças personalizadas em 3D para transformar ideias,
-          personagens e momentos especiais em algo que você pode tocar.
+          Criamos peças personalizadas em impressão 3D com acabamento detalhado —
+          de bonecos sob medida de pessoas e pets até canecas de times, decoração natalina e colecionáveis geek.
         </p>
       </div>
 
       <!-- ============================================================
-           CATEGORIAS
+           DESTAQUES DA LOJA (3 ITENS)
            ============================================================ -->
-      <div class="categories" id="produtos">
-        <button class="category-btn active" data-category="Todos">Todos</button>
-        <button class="category-btn" data-category="Miniaturas">Miniaturas</button>
-        <button class="category-btn" data-category="Geek">Geek</button>
-        <button class="category-btn" data-category="Canecas">Canecas</button>
-        <button class="category-btn" data-category="Chaveiros">Chaveiros</button>
-        <button class="category-btn" data-category="Personalizados">Personalizados</button>
-        <button class="category-btn" data-category="Decoração">Decoração</button>
+      <div class="featured-section" id="destaques">
+        <div class="section-heading">
+          <div class="eyebrow">Seleção Especial</div>
+          <h2>Destaques da Loja</h2>
+          <p>Nossas peças mais especiais — incluindo o seu boneco 3D totalmente personalizado.</p>
+        </div>
+
+        <div class="featured-grid" id="featuredGrid"></div>
       </div>
 
       <!-- ============================================================
-           PRODUTOS
-
-           COMO ADICIONAR UM PRODUTO:
-           1. Vá até a parte "LISTA DE PRODUTOS" no JavaScript.
-           2. Copie um produto existente.
-           3. Altere id, categoria, nome, preço, descrição e fotos.
-           4. Coloque as fotos dentro da pasta "Imagens".
-           5. Use o caminho: "Imagens/nome-da-foto.jpg"
-       6. A logo principal deve ficar na mesma pasta do index.html com o nome "logo.png".
-
-           EXEMPLO:
-           {
-             id: 10,
-             categoria: "Geek",
-             nome: "Meu novo produto",
-             preco: 49.90,
-             descricao: "Descrição curta.",
-             fotos: [
-               "Imagens/produto-1.jpg",
-               "Imagens/produto-2.jpg"
-             ],
-             personalizavel: false
-           }
-
-           Para apenas UMA foto, coloque somente uma foto no array.
+           CATÁLOGO COMPLETO
            ============================================================ -->
+      <div class="section-heading" id="produtos">
+        <div class="eyebrow">Catálogo Completo</div>
+        <h2>Explore nossas criações</h2>
+      </div>
 
-      
-<div class="envio-aviso">📦 Envio em até 7 dias</div>
+      <div class="store-meta-grid">
+        <div class="envio-card">
+          <strong>📦 Envio para todo o Brasil em até 7 dias</strong>
+          <span>Impressão 3D de alta qualidade, embalagem segura e opção de desconto para pedidos no atacado.</span>
+        </div>
 
-<div class="cep-box">
-  <h4>📍 Verifique se entregamos no seu estado</h4>
-  <div class="aviso-sp">Digite apenas o seu CEP. Não precisamos do seu endereço agora.</div>
-  <div class="cep-linha">
-    <input id="cepEntrega" type="text" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP (00000-000)">
-    <button class="btn-loja" type="button" onclick="validarCEP()">Verificar CEP</button>
-  </div>
-  <div id="cepStatus" class="cep-status"></div>
-</div>
+        <div class="cep-box">
+          <h4>📍 Consulte seu CEP de entrega</h4>
+          <div class="aviso-sp">Enviamos para todo o Brasil! Digite seu CEP para confirmar a região.</div>
+          <div class="cep-linha">
+            <input id="cepEntrega" type="text" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP (00000-000)">
+            <button class="btn btn-loja" type="button" onclick="validarCEP()">Verificar CEP</button>
+          </div>
+          <div id="cepStatus" class="cep-status"></div>
+        </div>
+      </div>
 
-<div class="loja-controles" id="lojaControles">
-  <input id="buscaProduto" type="search" placeholder="🔎 Procurar produto..." aria-label="Procurar produto">
-  <select id="ordenarProdutos" aria-label="Ordenar produtos">
-    <option value="padrao">Mais recentes</option>
-    <option value="menor">Menor preço</option>
-    <option value="maior">Maior preço</option>
-    <option value="az">Nome A–Z</option>
-    <option value="za">Nome Z–A</option>
-  </select>
-</div>
+      <div class="categories" id="categoriesBar" role="tablist" aria-label="Filtrar por categoria"></div>
 
-<div class="products-grid" id="productsGrid"></div>
+      <div class="loja-controles" id="lojaControles">
+        <input id="buscaProduto" type="search" placeholder="🔎 Procurar produto, time, personagem, natal..." aria-label="Procurar produto">
+        <select id="ordenarProdutos" aria-label="Ordenar produtos">
+          <option value="padrao">Novidades e destaques</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="az">Nome A–Z</option>
+          <option value="za">Nome Z–A</option>
+        </select>
+      </div>
+
+      <div class="results-bar">
+        <span id="resultsCount">Carregando catálogo...</span>
+        <button type="button" class="clear-filters-btn" id="clearFiltersBtn">Limpar filtros</button>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="paginacao" id="paginacaoMagik"></div>
 
       <!-- ============================================================
-           ÁREA DE PERSONALIZAÇÃO
+           ÁREA DE PERSONALIZAÇÃO — CARDÁPIO OFICIAL DE BONECOS 3D
            ============================================================ -->
       <section class="custom-box" id="personalizacao">
-        <div class="eyebrow">Feito para você</div>
-        <h2>Crie seu próprio boneco</h2>
-        <p>
-          Você imagina, a gente transforma em 3D. Envie suas fotos, conte sua ideia,
-          escolha o tamanho e fale com a Magik Ink pelo WhatsApp.
-        </p>
+        <div class="custom-header">
+          <div class="eyebrow">Feito sob medida para você</div>
+          <h2>Faça seu Boneco Personalizado</h2>
+          <p>
+            Transformamos você, seu amor, sua família, seu pet ou qualquer ideia maluca em um boneco 3D exclusivo.
+            Confira nossa tabela oficial de tamanhos e valores, clique na opção desejada e envie sua ideia pelo WhatsApp.
+          </p>
+        </div>
 
-        <div class="custom-request">
-          <label for="customIdea">O que você gostaria de criar?</label>
-          <textarea id="customIdea"
-            placeholder="Ex.: Quero o Pikachu com a cabeça do Deadpool e o rabo do Lagarto do Homem-Aranha."></textarea>
+        <div class="custom-layout">
+          <div>
+            <div class="custom-menu-preview">
+              <img src="Imagens/boneco-personalizado-tabela.webp"
+                   alt="Cardápio de Preços — Bonecos 3D Personalizados Magik Ink"
+                   loading="lazy"
+                   decoding="async"
+                   onclick="ampliarImagem('Imagens/boneco-personalizado-tabela.webp', 'Cardápio de Preços — Bonecos 3D Personalizados')">
+              <div class="custom-menu-caption">🔍 Clique na imagem para ampliar o cardápio oficial</div>
+            </div>
 
-          <label for="customSize" style="margin-top:12px;">Escolha o tamanho</label>
-          <select id="customSize" class="custom-size">
-            <option value="6 cm">6 cm</option>
-            <option value="8 cm">8 cm</option>
-            <option value="12 cm">12 cm</option>
-            <option value="15 cm" selected>15 cm</option>
-            <option value="20 cm">20 cm</option>
-          </select>
+            <div class="custom-pillars">
+              <div class="pillar-item">
+                <strong>🎨 Personalização Completa</strong>
+                <span>Roupas, cabelo, acessórios e detalhes do seu jeito.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>🧊 Alta Qualidade</strong>
+                <span>Impressão 3D com acabamento detalhado e resistente.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>🚚 Envio para Todo o Brasil</strong>
+                <span>Embalagem segura e envio rápido para qualquer estado.</span>
+              </div>
+            </div>
+          </div>
 
-          <button class="custom-send" id="customSend">
-            Quero criar meu boneco pelo WhatsApp
-          </button>
+          <div>
+            <div class="price-menu-grid" id="customPriceMenu"></div>
+
+            <div class="custom-request">
+              <label for="customSize">1. Modelo e tamanho escolhidos</label>
+              <select id="customSize"></select>
+
+              <label for="customIdea">2. Descreva sua ideia (roupa, cabelo, pose, acessórios ou pet)</label>
+              <textarea id="customIdea"
+                placeholder="Ex.: Quero um boneco casal de 15 cm com camisa do Palmeiras, boné preto e nosso cachorro golden retriever do lado."></textarea>
+
+              <div class="custom-form-actions">
+                <button type="button" class="custom-send" id="customSend">
+                  Enviar ideia no WhatsApp
+                </button>
+                <button type="button" class="custom-add-cart" id="customAddCart">
+                  Adicionar ao pedido
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </section>
@@ -1196,30 +2062,32 @@
        ============================================================ -->
   <footer id="contato">
     <div class="footer-logo">MAGIK INK</div>
-    <p>Personalizados</p>
+    <p>Personalizados em Impressão 3D</p>
     <p>Da sua ideia à realidade.</p>
-    <p><a href="https://instagram.com/magic_ink_personalizados" target="_blank">@magic_ink_personalizados</a></p>
-</footer>
+    <p><a href="https://instagram.com/magic_ink_personalizados" target="_blank" rel="noopener noreferrer">@magic_ink_personalizados</a></p>
+  </footer>
 
   <!-- ============================================================
-       WHATSAPP FLUTUANTE
-
-       TROQUE O NÚMERO ABAIXO:
-       5511999999999 → coloque seu número com DDI + DDD + número.
-       Exemplo: 5511998765432
+       WHATSAPP FLUTUANTE & TOAST
        ============================================================ -->
   <a class="whatsapp-float"
      id="whatsappFloat"
      href="#"
      target="_blank"
+     rel="noopener noreferrer"
      aria-label="Falar no WhatsApp">✆</a>
 
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastText">Adicionado ao pedido!</span>
+    <button type="button" onclick="abrirCarrinho()">Ver pedido</button>
+  </div>
+
   <!-- ============================================================
-       CARRINHO
+       CARRINHO LATERAL
        ============================================================ -->
   <div class="cart-backdrop" id="cartBackdrop"></div>
 
-  <aside class="cart-panel" id="cartPanel">
+  <aside class="cart-panel" id="cartPanel" aria-label="Seu pedido">
     <div class="cart-head">
       <h2>Seu pedido</h2>
       <button class="cart-close" id="closeCart" aria-label="Fechar carrinho">×</button>
@@ -1234,15 +2102,22 @@
         <span>Total</span>
         <strong id="cartTotal">R$ 0,00</strong>
       </div>
-      <button class="send-order" id="sendOrder">
-        Envie seu pedido pelo WhatsApp
+      <button type="button" class="send-order" id="sendOrder">
+        Enviar pedido pelo WhatsApp
       </button>
     </div>
   </aside>
 
   <!-- ============================================================
-       VISUALIZADOR DE FOTOS
+       MODAL DE DETALHES & VISUALIZADOR DE FOTOS
        ============================================================ -->
+  <div class="modal-produto" id="modalDetalhesMagik" onclick="if(event.target===this) fecharDetalhesProduto()">
+    <div class="modal-produto-card">
+      <button class="fechar-modal-produto" type="button" onclick="fecharDetalhesProduto()" aria-label="Fechar detalhes">×</button>
+      <div id="conteudoDetalhesMagik"></div>
+    </div>
+  </div>
+
   <div class="image-modal" id="imageModal" onclick="fecharImagem(event)">
     <button class="image-modal-close" type="button" aria-label="Fechar imagem">×</button>
     <img id="imageModalImg" src="" alt="Imagem ampliada">
@@ -1250,48 +2125,506 @@
 
   <script>
     /* ============================================================
-       CONFIGURAÇÃO DO WHATSAPP
-       ============================================================
-
-       COLOQUE SEU NÚMERO AQUI:
-       DDI + DDD + número, sem espaços, sem parênteses e sem traços.
-
-       Exemplo:
-       const WHATSAPP = "5511998765432";
+       CONFIGURAÇÃO DO WHATSAPP E CARDÁPIO DE BONECOS PERSONALIZADOS
        ============================================================ */
-
     const WHATSAPP = "5511968739986";
 
     const whatsappMessage =
       "Olá! Vim pelo site da Magik Ink e gostaria de fazer um pedido.";
 
-    /* ============================================================
-       LISTA DE PRODUTOS
-       ============================================================
-
-       ADICIONE/EDITE PRODUTOS AQUI.
-       As fotos devem estar dentro da pasta "Imagens".
-
-       Se o produto for personalizável, coloque:
-       personalizavel: true
-
-       Se não for:
-       personalizavel: false
-       ============================================================ */
-
-    const produtos = [
+    const BONECO_OPCOES = [
       {
-        id: 1, categoria: "Geek", nome: "Balde de Pipoca Homem-Aranha", preco: 80.00,
+        label: "Boneco Individual — 8 cm",
+        short: "Individual 8 cm",
+        preco: 30.00,
+        nota: "Tamanho compacto, perfeito para mesa ou presente."
+      },
+      {
+        label: "Boneco Individual — 12 cm",
+        short: "Individual 12 cm",
+        preco: 50.00,
+        nota: "Ótimo equilíbrio entre tamanho e detalhes."
+      },
+      {
+        label: "Boneco Individual — 15 cm",
+        short: "Individual 15 cm",
+        preco: 70.00,
+        nota: "Nosso tamanho mais pedido para colecionar."
+      },
+      {
+        label: "Boneco Individual — 20 cm",
+        short: "Individual 20 cm",
+        preco: 110.00,
+        nota: "Presença marcante com máximo nível de detalhes."
+      },
+      {
+        label: "Casal (2 Bonecos) — 15 cm",
+        short: "Casal • 15 cm",
+        preco: 130.00,
+        nota: "2 bonecos personalizados juntos na mesma base."
+      },
+      {
+        label: "Casal + Animal de Estimação — 15 cm",
+        short: "Casal + Pet • 15 cm",
+        preco: 160.00,
+        nota: "2 bonecos + 1 pet na mesma base personalizada."
+      },
+      {
+        label: "Família (até 4 Bonecos) — 15 cm",
+        short: "Família • 15 cm",
+        preco: 190.00,
+        nota: "3 a 4 bonecos. Acima de 4 bonecos, consultar valor."
+      },
+      {
+        label: "Família + Pet (até 4 Bonecos + 1 Pet) — 15 cm",
+        short: "Família + Pet • 15 cm",
+        preco: 220.00,
+        nota: "Até 4 bonecos + 1 animal. Acima disso, consultar valor."
+      }
+    ];
+
+    const BONECO_TAMANHOS = Object.fromEntries(
+      BONECO_OPCOES.map(o => [o.label, o.preco])
+    );
+
+    const ATACADO_GUARDANAPO_FULL = [
+      { min: 10, preco: 9.90, texto: "10+ un.: R$ 9,90/un." },
+      { min: 5, preco: 12.00, texto: "5+ un.: R$ 12,00/un." }
+    ];
+
+    const ATACADO_GUARDANAPO_STITCH = [
+      { min: 5, preco: 12.00, texto: "5+ un.: R$ 12,00/un." }
+    ];
+
+    const ATACADO_SHARINGAN = [
+      { min: 5, preco: 5.00, texto: "5+ un.: R$ 5,00/un." }
+    ];
+
+    /* ============================================================
+       CATÁLOGO DE PRODUTOS (IDs ÚNICOS E CAMINHOS VERIFICADOS)
+       ============================================================ */
+    const produtos = [
+      /* ----- DESTAQUES & PERSONALIZADOS ----- */
+      {
+        id: 101,
+        categoria: "Personalizados",
+        nome: "Faça seu Boneco Personalizado",
+        preco: 30.00,
+        descricao: "Crie seu boneco 3D totalmente sob medida: Individual (8 a 20 cm), Casal, Família ou com seu Pet.",
+        fotos: ["Imagens/boneco-personalizado-tabela.webp"],
+        tamanhos: BONECO_TAMANHOS,
+        personalizavel: true,
+        destaque: true,
+        destaqueBadge: "★ Mais Pedido • Sob Medida",
+        destaqueAcaoPersonalizar: true,
+        containFit: true,
+        tags: "boneco personalizado casal familia pet presente sob medida chibi funko"
+      },
+      {
+        id: 102,
+        categoria: "Geek & Colecionáveis",
+        nome: "Homem-Aranha de Parede Gigante",
+        preco: 1300.00,
+        descricao: "Escultura gigante do Homem-Aranha em pose de escalada para parede. Peça exclusiva de altíssimo impacto visual.",
+        fotos: ["Imagens/personagem-homem-aranha-parede-gigante.webp"],
+        imgPosition: "center 38%",
+        personalizavel: false,
+        destaque: true,
+        destaqueBadge: "★ Edição Especial • Impacto",
+        novo: true,
+        tags: "spider-man spiderman homem aranha parede decoracao gigante colecionavel marvel"
+      },
+      {
+        id: 103,
+        categoria: "Personagens & Miniaturas",
+        nome: "Pikachu Versão Deadpool",
+        preco: 69.90,
+        descricao: "Crossover colecionável do Pikachu vestido de Deadpool com katanas e acabamento rico em detalhes.",
+        fotos: ["Imagens/personagem-pikachu-deadpool.webp"],
+        personalizavel: false,
+        destaque: true,
+        destaqueBadge: "★ Queridinho Geek",
+        novo: true,
+        tags: "pokemon pikachu deadpool marvel crossover miniatura personagem"
+      },
+      {
+        id: 44,
+        categoria: "Personalizados",
+        nome: "Quadro Litophane Iluminado",
+        preco: 70.00,
+        descricao: "Quadro litofane iluminado personalizado com a sua foto especial (10 cm × 15 cm).",
+        tamanhoLabel: "10 cm × 15 cm",
+        fotos: [
+          "Imagens/Litofane vista de frente com logo.jpeg",
+          "Imagens/vista de frente no quarto.jpg",
+          "Imagens/litofane lara.png"
+        ],
+        personalizavel: true,
+        tags: "litofane litophane luminaria quadro foto presente personalizado"
+      },
+
+      /* ----- NOVOS PERSONAGENS ----- */
+      {
+        id: 104,
+        categoria: "Personagens & Miniaturas",
+        nome: "Homem-Aranha Clássico",
+        preco: 129.90,
+        descricao: "Miniatura do Homem-Aranha em pose clássica agachada, acabamento detalhado em cores vibrantes.",
+        fotos: ["Imagens/personagem-homem-aranha-normal.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "spiderman marvel homem aranha personagem miniatura"
+      },
+      {
+        id: 105,
+        categoria: "Personagens & Miniaturas",
+        nome: "Baby Yoda (Grogu)",
+        preco: 69.90,
+        descricao: "Miniatura super fofa do Baby Yoda (Grogu) em impressão 3D multicolorida.",
+        fotos: ["Imagens/personagem-baby-yoda.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "star wars mandalorian grogu baby yoda personagem miniatura"
+      },
+      {
+        id: 106,
+        categoria: "Personagens & Miniaturas",
+        nome: "Pikachu Clássico",
+        preco: 59.90,
+        descricao: "Miniatura do Pikachu acenando com acabamento suave e cores vivas.",
+        fotos: ["Imagens/personagem-pikachu-base.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "pokemon pikachu personagem miniatura"
+      },
+      {
+        id: 107,
+        categoria: "Natal",
+        nome: "Pikachu Natalino",
+        preco: 69.90,
+        descricao: "Pikachu edição especial de Natal vestido de Papai Noel — presente perfeito para fãs de Pokémon.",
+        fotos: ["Imagens/personagem-pikachu-natalino.webp"],
+        imgPosition: "22% center",
+        personalizavel: false,
+        novo: true,
+        tags: "pokemon pikachu natal papai noel personagem miniatura presente"
+      },
+      {
+        id: 35,
+        categoria: "Personagens & Miniaturas",
+        nome: "Mario",
+        preco: 69.90,
+        descricao: "Miniatura clássica do Super Mario em impressão 3D multicolorida com dois ângulos reais.",
+        fotos: ["Imagens/mario.webp", "Imagens/mario-angulo-2.webp"],
+        personalizavel: false,
+        tags: "super mario nintendo personagem miniatura"
+      },
+
+      /* ----- CHAVEIRO NOVO (COM ATACADO) ----- */
+      {
+        id: 108,
+        categoria: "Chaveiros",
+        nome: "Chaveiro Sharingan (Vários Tomoes)",
+        preco: 9.90,
+        descricao: "Chaveiro Sharingan em diversos modelos (Clássico, Mangekyou e Rinnegan). Ideal para presentear ou revender!",
+        fotos: ["Imagens/chaveiro-sharingan.webp"],
+        atacado: ATACADO_SHARINGAN,
+        personalizavel: false,
+        novo: true,
+        tags: "naruto uchiha sasuke itachi sharingan chaveiro anime atacado"
+      },
+
+      /* ----- COLEÇÃO DE NATAL ----- */
+      {
+        id: 109,
+        categoria: "Natal",
+        nome: "Árvore de Natal Minimalista",
+        preco: 14.90,
+        descricao: "Árvore de Natal espiral minimalista em 3D, perfeita para usar com vela de LED e iluminar a ceia.",
+        fotos: ["Imagens/natal-arvore-minimalista.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "natal arvore decoracao vela led mesa posta presente"
+      },
+      {
+        id: 110,
+        categoria: "Natal",
+        nome: "Árvore de Natal com Presépio Minimalista",
+        preco: 19.90,
+        descricao: "Elegante árvore minimalista com presépio da Sagrada Família integrado no interior.",
+        fotos: ["Imagens/natal-arvore-presepio.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "natal arvore presepio sagrada familia decoracao presente"
+      },
+      {
+        id: 111,
+        categoria: "Natal",
+        nome: "Doceiro de Natal",
+        preco: 29.90,
+        descricao: "Bandeja doceiro temática com casinha natalina, pinheiros, presentes e bengala doce para servir bombons.",
+        fotos: ["Imagens/natal-doceiro.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "natal doceiro bandeja bombom ceia mesa posta decoracao"
+      },
+      {
+        id: 112,
+        categoria: "Natal",
+        nome: "Porta-Guardanapos Árvore de Natal",
+        preco: 22.00,
+        descricao: "Porta-guardanapos temático de Árvore de Natal para deixar sua mesa posta impecável. Desconto progressivo para kits!",
+        fotos: ["Imagens/porta-guardanapo-arvore-natal.webp"],
+        atacado: ATACADO_GUARDANAPO_FULL,
+        personalizavel: false,
+        novo: true,
+        tags: "natal porta guardanapo mesa posta ceia decoracao atacado"
+      },
+      {
+        id: 113,
+        categoria: "Natal",
+        nome: "Porta-Guardanapos Papai Noel",
+        preco: 22.00,
+        descricao: "Porta-guardanapos vermelho do Papai Noel com base firme para mesa natalina. Desconto progressivo acima de 5 e 10 unidades!",
+        fotos: ["Imagens/porta-guardanapo-papai-noel.webp"],
+        atacado: ATACADO_GUARDANAPO_FULL,
+        personalizavel: false,
+        novo: true,
+        tags: "natal papai noel porta guardanapo mesa posta ceia decoracao atacado"
+      },
+      {
+        id: 114,
+        categoria: "Natal",
+        nome: "Porta-Guardanapos Grinch",
+        preco: 22.00,
+        descricao: "Porta-guardanapos divertido do Grinch para dar um toque criativo à ceia de Natal. Desconto para kits!",
+        fotos: ["Imagens/porta-guardanapo-grinch.webp"],
+        atacado: ATACADO_GUARDANAPO_FULL,
+        personalizavel: false,
+        novo: true,
+        tags: "natal grinch porta guardanapo mesa posta ceia decoracao atacado"
+      },
+      {
+        id: 115,
+        categoria: "Decoração",
+        nome: "Porta-Guardanapos Stitch",
+        preco: 22.00,
+        descricao: "Porta-guardanapos fofo do Stitch em dois ângulos. Ideal para festas, cozinha e mesa posta!",
+        fotos: [
+          "Imagens/porta-guardanapo-stitch-1.webp",
+          "Imagens/porta-guardanapo-stitch-2.webp"
+        ],
+        atacado: ATACADO_GUARDANAPO_STITCH,
+        personalizavel: false,
+        novo: true,
+        tags: "stitch disney porta guardanapo mesa posta decoracao festa atacado"
+      },
+
+      /* ----- BRINQUEDOS & GADGETS ----- */
+      {
+        id: 116,
+        categoria: "Brinquedos & Gadgets",
+        nome: "Vareta Spinning Grinch",
+        preco: 19.90,
+        descricao: "Brinquedo fidget interativo do Grinch: gire a haste e veja o personagem descer e subir girando!",
+        fotos: ["Imagens/gadget-vareta-spinning-grinch.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "brinquedo gadget fidget spinning grinch natal vareta varinha"
+      },
+      {
+        id: 117,
+        categoria: "Brinquedos & Gadgets",
+        nome: "Vareta Spinning Stitch",
+        preco: 19.90,
+        descricao: "Vareta giratória fidget do Stitch — super divertida para crianças e fãs da Disney.",
+        fotos: ["Imagens/gadget-vareta-spinning-stitch.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "brinquedo gadget fidget spinning stitch disney vareta varinha"
+      },
+      {
+        id: 118,
+        categoria: "Brinquedos & Gadgets",
+        nome: "Varinha Mágica Spinning Venom",
+        preco: 19.90,
+        descricao: "Varinha giratória fidget articulada do Venom em espiral 3D.",
+        fotos: ["Imagens/gadget-varinha-spinning-venom.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "brinquedo gadget fidget spinning venom marvel varinha"
+      },
+      {
+        id: 119,
+        categoria: "Brinquedos & Gadgets",
+        nome: "Varinha Spinning Papai Noel",
+        preco: 19.90,
+        descricao: "Varinha giratória temática de Papai Noel — lembrancinha criativa de Natal.",
+        fotos: ["Imagens/gadget-varinha-spinning-papai-noel.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "brinquedo gadget fidget spinning papai noel natal lembrancinha varinha"
+      },
+
+      /* ----- CANECAS DE CERVEJA 500 ML (12 TIMES) ----- */
+      {
+        id: 120,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Palmeiras",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml com escudo em alto relevo do Palmeiras e acabamento térmico interno.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-palmeiras.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time palmeiras verdao 500ml presente"
+      },
+      {
+        id: 121,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Atlético Mineiro",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Atlético Mineiro com detalhes em alto relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-atletico-mineiro.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time atletico mineiro galo 500ml presente"
+      },
+      {
+        id: 122,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Cruzeiro",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Cruzeiro com escudo em alto relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-cruzeiro.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time cruzeiro 500ml presente"
+      },
+      {
+        id: 123,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Fluminense",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Fluminense em impressão 3D de alta definição.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-fluminense.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time fluminense tricolor 500ml presente"
+      },
+      {
+        id: 124,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Santos",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Santos FC com escudo em relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-santos.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time santos peixe 500ml presente"
+      },
+      {
+        id: 125,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Vasco da Gama",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Vasco da Gama com detalhes em alto relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-vasco-da-gama.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time vasco da gama 500ml presente"
+      },
+      {
+        id: 126,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Vitória",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do EC Vitória com escudo em relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-vitoria.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time vitoria leao 500ml presente"
+      },
+      {
+        id: 127,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Real Madrid",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Real Madrid com acabamento premium em 3D.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-real-madrid.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time real madrid europa 500ml presente"
+      },
+      {
+        id: 128,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Barcelona",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do FC Barcelona com escudo em alto relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-barcelona.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time barcelona barca europa 500ml presente"
+      },
+      {
+        id: 129,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Manchester United",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Manchester United em alto relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-manchester-united.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time manchester united premier league 500ml"
+      },
+      {
+        id: 130,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Chelsea",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Chelsea FC com escudo em alto relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-chelsea.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time chelsea premier league 500ml"
+      },
+      {
+        id: 131,
+        categoria: "Canecas",
+        nome: "Caneca de Cerveja 500 ml — Boca Juniors",
+        preco: 69.90,
+        descricao: "Caneca de cerveja 500 ml personalizada do Boca Juniors com cores e escudo em relevo.",
+        tamanhoLabel: "500 ml",
+        fotos: ["Imagens/caneca-boca-juniors.webp"],
+        personalizavel: false,
+        novo: true,
+        tags: "caneca cerveja chopp futebol time boca juniors argentina 500ml"
+      },
+
+      /* ----- CATÁLOGO CLÁSSICO MAGIK INK ----- */
+      {
+        id: 1, categoria: "Geek & Colecionáveis", nome: "Balde de Pipoca Homem-Aranha", preco: 80.00,
         descricao: "Balde de pipoca inspirado no Homem-Aranha.", fotos: ["Imagens/Balde de pipoca homem aranha.png"],
         personalizavel: false
       },
       {
-        id: 2, categoria: "Geek", nome: "Batman com Base", preco: 160.00,
-        descricao: "Miniatura do Batman com base.", fotos: ["Imagens/Batman base angulo 2.webp","Imagens/Batman base angulo 3.webp"],
+        id: 2, categoria: "Geek & Colecionáveis", nome: "Batman com Base", preco: 160.00,
+        descricao: "Miniatura do Batman com base em dois ângulos.", fotos: ["Imagens/Batman base angulo 2.webp","Imagens/Batman base angulo 3.webp"],
         personalizavel: false
       },
       {
-        id: 3, categoria: "Geek", nome: "Bob Esponja Musculoso", preco: 70.00,
+        id: 3, categoria: "Geek & Colecionáveis", nome: "Bob Esponja Musculoso", preco: 70.00,
         descricao: "Bob Esponja em versão musculosa.", fotos: ["Imagens/Bob musculoso.webp"],
         personalizavel: false
       },
@@ -1301,74 +2634,75 @@
         personalizavel: false
       },
       {
-        id: 5, categoria: "Geek", nome: "Homem-Aranha em Pose de Ataque", preco: 160.00,
-        descricao: "Miniatura do Homem-Aranha em pose de ataque.", fotos: ["Imagens/Homem aranha pose de ataque 20cm.webp","Imagens/Homem aranha pose de ataque 20cm angulo 2.webp","Imagens/Homem aranha pose de ataque 20cm angulo 3.webp"],
+        id: 5, categoria: "Geek & Colecionáveis", nome: "Homem-Aranha em Pose de Ataque", preco: 160.00,
+        descricao: "Miniatura do Homem-Aranha em pose de ataque (20 cm).", tamanhoLabel: "20 cm",
+        fotos: ["Imagens/Homem aranha pose de ataque 20cm.webp","Imagens/Homem aranha pose de ataque 20cm angulo 2.webp","Imagens/Homem aranha pose de ataque 20cm angulo 3.webp"],
         personalizavel: false
       },
       {
-        id: 6, categoria: "Geek", nome: "Arma do Deadpool", preco: 150.00,
+        id: 6, categoria: "Geek & Colecionáveis", nome: "Arma do Deadpool", preco: 150.00,
         descricao: "Arma do Deadpool com base de suporte inclusa.", fotos: ["Imagens/arma deadpool.webp"],
         personalizavel: false
       },
       {
-        id: 7, categoria: "Chaveiros", nome: "Baby Groot", preco: 15.00,
+        id: 7, categoria: "Chaveiros", nome: "Chaveiro Baby Groot", preco: 15.00,
         descricao: "Baby Groot em versão chaveiro.", fotos: ["Imagens/baby groot.webp"],
         personalizavel: false
       },
       {
-        id: 8, categoria: "Geek", nome: "Balde de Pipoca Shrek", preco: 60.00,
+        id: 8, categoria: "Geek & Colecionáveis", nome: "Balde de Pipoca Shrek", preco: 60.00,
         descricao: "Balde de pipoca inspirado no Shrek.", fotos: ["Imagens/balde de pipoca shereck.webp"],
         personalizavel: false
       },
       {
-        id: 9, categoria: "Geek", nome: "Batcar", preco: 110.00,
-        descricao: "Batcar apresentado em dois ângulos.", fotos: ["Imagens/batcarro angulo 1.webp","Imagens/batcar angulo 2.webp"],
+        id: 9, categoria: "Geek & Colecionáveis", nome: "Batcar", preco: 110.00,
+        descricao: "Batcar colecionável apresentado em dois ângulos.", fotos: ["Imagens/batcarro angulo 1.webp","Imagens/batcar angulo 2.webp"],
         personalizavel: false
       },
       {
-        id: 10, categoria: "Geek", nome: "Batman All Black", preco: 160.00,
+        id: 10, categoria: "Geek & Colecionáveis", nome: "Batman All Black", preco: 160.00,
         descricao: "Batman em versão totalmente preta.", fotos: ["Imagens/batman all black.webp"],
         personalizavel: false
       },
       {
-        id: 11, categoria: "Geek", nome: "Batman Caveira", preco: 180.00,
+        id: 11, categoria: "Geek & Colecionáveis", nome: "Batman Caveira", preco: 180.00,
         descricao: "Batman em versão caveira.", fotos: ["Imagens/batman caveira.webp"],
         personalizavel: false
       },
       {
-        id: 12, categoria: "Miniaturas", nome: "Batman Pop Funko", preco: 60.00,
+        id: 12, categoria: "Personagens & Miniaturas", nome: "Batman Pop Funko", preco: 60.00,
         descricao: "Batman em estilo Pop Funko.", fotos: ["Imagens/batman pop funko.webp"],
         personalizavel: false
       },
       {
-        id: 13, categoria: "Geek", nome: "Máscara do Batman", preco: 60.00,
-        descricao: "Máscara do Batman.", fotos: ["Imagens/capacete do batman.webp"],
+        id: 13, categoria: "Geek & Colecionáveis", nome: "Máscara do Batman", preco: 60.00,
+        descricao: "Máscara colecionável do Batman.", fotos: ["Imagens/capacete do batman.webp"],
         personalizavel: false
       },
       {
-        id: 14, categoria: "Geek", nome: "Capacete do Homem de Ferro", preco: 180.00,
-        descricao: "Capacete do Homem de Ferro.", fotos: ["Imagens/capacete do homem de ferro.webp"],
+        id: 14, categoria: "Geek & Colecionáveis", nome: "Capacete do Homem de Ferro", preco: 180.00,
+        descricao: "Capacete colecionável do Homem de Ferro.", fotos: ["Imagens/capacete do homem de ferro.webp"],
         personalizavel: false
       },
       {
-        id: 15, categoria: "Geek", nome: "Capacete Mandalorian", preco: 180.00,
+        id: 15, categoria: "Geek & Colecionáveis", nome: "Capacete Mandalorian", preco: 180.00,
         descricao: "Capacete inspirado no Mandalorian.", fotos: ["Imagens/capacete mandalorian.webp"],
         personalizavel: false
       },
       {
-        id: 16, categoria: "Miniaturas", nome: "Charizard 19 cm", preco: 160.00,
-        descricao: "Miniatura do Charizard com 19 cm.", fotos: ["Imagens/charizard 19 cm.webp"],
-        tamanhos: {"19 cm": 160},
+        id: 16, categoria: "Personagens & Miniaturas", nome: "Charizard 19 cm", preco: 160.00,
+        descricao: "Miniatura detalhada do Charizard com 19 cm.", tamanhoLabel: "19 cm",
+        fotos: ["Imagens/charizard 19 cm.webp"],
         personalizavel: false
       },
       {
-        id: 17, categoria: "Miniaturas", nome: "Charmander Comemorando", preco: 60.00,
+        id: 17, categoria: "Personagens & Miniaturas", nome: "Charmander Comemorando", preco: 60.00,
         descricao: "Charmander fofo com os braços levantados.", fotos: ["Imagens/charmander comemorando.webp"],
         personalizavel: false
       },
       {
-        id: 18, categoria: "Miniaturas", nome: "Charmander Surfando", preco: 120.00,
-        descricao: "Charmander surfando.", fotos: ["Imagens/charmander surfando.webp"],
+        id: 18, categoria: "Personagens & Miniaturas", nome: "Charmander Surfando", preco: 120.00,
+        descricao: "Charmander surfando na onda.", fotos: ["Imagens/charmander surfando.webp"],
         personalizavel: false
       },
       {
@@ -1392,327 +2726,768 @@
         personalizavel: false
       },
       {
-        id: 23, categoria: "Geek", nome: "Crânio Capitão América", preco: 15.00,
+        id: 23, categoria: "Geek & Colecionáveis", nome: "Crânio Capitão América", preco: 15.00,
         descricao: "Crânio inspirado no Capitão América.", fotos: ["Imagens/cranio capitão america.webp"],
         personalizavel: false
       },
       {
-        id: 24, categoria: "Geek", nome: "Doomsday Premium", preco: 180.00,
+        id: 24, categoria: "Geek & Colecionáveis", nome: "Doomsday Premium", preco: 180.00,
         descricao: "Peça premium do Doomsday.", fotos: ["Imagens/dommsday.webp"],
         personalizavel: false
       },
       {
-        id: 25, categoria: "Miniaturas", nome: "Eevee Sentada", preco: 80.00,
+        id: 25, categoria: "Personagens & Miniaturas", nome: "Eevee Sentada", preco: 80.00,
         descricao: "Eevee em posição sentada.", fotos: ["Imagens/eeve sentada.webp"],
         personalizavel: false
       },
       {
-        id: 26, categoria: "Miniaturas", nome: "Goku Amarelo", preco: 180.00,
-        descricao: "Miniatura do Goku em transformação.", fotos: ["Imagens/goku amarelo.webp"],
+        id: 26, categoria: "Personagens & Miniaturas", nome: "Goku Super Saiyajin", preco: 180.00,
+        descricao: "Miniatura do Goku em transformação Super Saiyajin.", fotos: ["Imagens/goku amarelo.webp"],
         personalizavel: false
       },
       {
-        id: 27, categoria: "Miniaturas", nome: "Goku Cabelo Branco", preco: 180.00,
-        descricao: "Miniatura do Goku com cabelo branco.", fotos: ["Imagens/goku cabelo branco.webp"],
+        id: 27, categoria: "Personagens & Miniaturas", nome: "Goku Instinto Superior", preco: 180.00,
+        descricao: "Miniatura do Goku com cabelo branco (Instinto Superior).", fotos: ["Imagens/goku cabelo branco.webp"],
         personalizavel: false
       },
       {
-        id: 28, categoria: "Miniaturas", nome: "Goku Jovem", preco: 60.00,
+        id: 28, categoria: "Personagens & Miniaturas", nome: "Goku Jovem", preco: 60.00,
         descricao: "Miniatura do Goku jovem.", fotos: ["Imagens/goku jovem.webp"],
         personalizavel: false
       },
       {
-        id: 29, categoria: "Geek", nome: "Homem de Ferro", preco: 120.00,
+        id: 29, categoria: "Geek & Colecionáveis", nome: "Homem de Ferro", preco: 120.00,
         descricao: "Miniatura do Homem de Ferro.", fotos: ["Imagens/homem de ferro.webp"],
         personalizavel: false
       },
       {
-        id: 30, categoria: "Geek", nome: "Hulk com Base", preco: 180.00,
+        id: 30, categoria: "Geek & Colecionáveis", nome: "Hulk com Base", preco: 180.00,
         descricao: "Miniatura do Hulk com base.", fotos: ["Imagens/hulk base.png"],
         personalizavel: false
       },
       {
-        id: 31, categoria: "Geek", nome: "Hulk Vermelho", preco: 200.00,
+        id: 31, categoria: "Geek & Colecionáveis", nome: "Hulk Vermelho", preco: 200.00,
         descricao: "Miniatura do Hulk Vermelho.", fotos: ["Imagens/hulk vermelho.webp"],
         personalizavel: false
       },
       {
-        id: 32, categoria: "Miniaturas", nome: "Luffy Branco", preco: 190.00,
-        descricao: "Miniatura do Luffy em versão branca.", fotos: ["Imagens/luffy branco.webp"],
+        id: 32, categoria: "Personagens & Miniaturas", nome: "Luffy Gear 5 (Branco)", preco: 190.00,
+        descricao: "Miniatura do Luffy em versão Gear 5 branca.", fotos: ["Imagens/luffy branco.webp"],
         personalizavel: false
       },
       {
-        id: 33, categoria: "Miniaturas", nome: "Luffy", preco: 160.00,
-        descricao: "Miniatura do Luffy.", fotos: ["Imagens/lufy.webp"],
+        id: 33, categoria: "Personagens & Miniaturas", nome: "Luffy", preco: 160.00,
+        descricao: "Miniatura do Luffy (One Piece).", fotos: ["Imagens/lufy.webp"],
         personalizavel: false
       },
       {
-        id: 34, categoria: "Miniaturas", nome: "Luigi", preco: 160.00,
+        id: 34, categoria: "Personagens & Miniaturas", nome: "Luigi", preco: 160.00,
         descricao: "Miniatura do Luigi.", fotos: ["Imagens/luigi.png"],
         personalizavel: false
       },
       {
-        id: 35, categoria: "Miniaturas", nome: "Mario", preco: 120.00,
-        descricao: "Miniatura do Mario.", fotos: ["Imagens/mario.webp"],
+        id: 36, categoria: "Personagens & Miniaturas", nome: "Mini Bulbassauro", preco: 120.00,
+        descricao: "Miniatura do Bulbassauro em tamanho normal.", tamanhoLabel: "Tamanho normal",
+        fotos: ["Imagens/mini bulbassauro.webp"],
         personalizavel: false
       },
       {
-        id: 36, categoria: "Miniaturas", nome: "Mini Bulbassauro", preco: 120.00,
-        descricao: "Miniatura do Bulbassauro em tamanho normal.", fotos: ["Imagens/mini bulbassauro.webp"],
-        tamanhos: {"Tamanho normal": 120},
-        personalizavel: false
-      },
-      {
-        id: 37, categoria: "Geek", nome: "Ocarina de Zelda com Base", preco: 140.00,
-        descricao: "Ocarina inspirada em Zelda com base.", fotos: ["Imagens/occarina zelda.webp"],
+        id: 37, categoria: "Geek & Colecionáveis", nome: "Ocarina de Zelda com Base", preco: 140.00,
+        descricao: "Ocarina inspirada em The Legend of Zelda com base.", fotos: ["Imagens/occarina zelda.webp"],
         personalizavel: false
       },
       {
         id: 38, categoria: "Decoração", nome: "Porta-Objetos Bob Esponja", preco: 60.00,
-        descricao: "Porta-objetos do Bob Esponja.", fotos: ["Imagens/porta bob esponja.webp"],
+        descricao: "Porta-objetos divertido do Bob Esponja.", fotos: ["Imagens/porta bob esponja.webp"],
         personalizavel: false
       },
       {
-        id: 39, categoria: "Geek", nome: "Spider Noir", preco: 60.00,
+        id: 39, categoria: "Geek & Colecionáveis", nome: "Spider Noir", preco: 60.00,
         descricao: "Miniatura do Spider Noir.", fotos: ["Imagens/spider noir.png"],
         personalizavel: false
       },
       {
-        id: 40, categoria: "Geek", nome: "Suporte de Controle Mario", preco: 100.00,
-        descricao: "Suporte de controle inspirado no Mario.", fotos: ["Imagens/suporte de controle mario.webp"],
+        id: 40, categoria: "Geek & Colecionáveis", nome: "Suporte de Controle Mario", preco: 100.00,
+        descricao: "Suporte de controle gamer inspirado no Mario.", fotos: ["Imagens/suporte de controle mario.webp"],
         personalizavel: false
       },
       {
-        id: 41, categoria: "Geek", nome: "Suporte de Fone Homem-Aranha", preco: 100.00,
-        descricao: "Suporte de fone inspirado no Homem-Aranha.", fotos: ["Imagens/suporte de fone homem aranha.png"],
+        id: 41, categoria: "Geek & Colecionáveis", nome: "Suporte de Fone Homem-Aranha", preco: 100.00,
+        descricao: "Suporte de headset/fone inspirado no Homem-Aranha.", fotos: ["Imagens/suporte de fone homem aranha.png"],
         personalizavel: false
       },
       {
-        id: 42, categoria: "Geek", nome: "Suporte Yoshi", preco: 40.00,
-        descricao: "Suporte inspirado no Yoshi.", fotos: ["Imagens/suporte yoshi.webp"],
+        id: 42, categoria: "Geek & Colecionáveis", nome: "Suporte Yoshi", preco: 40.00,
+        descricao: "Suporte gamer inspirado no Yoshi.", fotos: ["Imagens/suporte yoshi.webp"],
         personalizavel: false
       },
       {
-        id: 43, categoria: "Geek", nome: "Wolverine Matando Deadpool", preco: 160.00,
-        descricao: "Cena de ação do Wolverine contra o Deadpool.", fotos: ["Imagens/volverine matando deadpool.webp"],
+        id: 43, categoria: "Geek & Colecionáveis", nome: "Wolverine vs Deadpool", preco: 160.00,
+        descricao: "Cena de ação colecionável do Wolverine contra o Deadpool.", fotos: ["Imagens/volverine matando deadpool.webp"],
         personalizavel: false
-      },
-      {
-        id: 43, categoria: "Geek", nome: "Litophane", preco: 70.00,
-        descricao: "Quadro litofane iluminado personalizado 10 cm x 15 cm", fotos: ["Litofane vista de frente com logo.jpeg", "vista de frente no quarto.jpg", "litofane lara.png"],
-        personalizavel: false
-      },
+      }
     ];
 
     /* ============================================================
-       NÃO PRECISA ALTERAR ABAIXO DESTA LINHA
+       ESTADO E ELEMENTOS DA APLICAÇÃO
        ============================================================ */
+    const CATEGORIAS_ORDEM = [
+      "Todos",
+      "Personalizados",
+      "Canecas",
+      "Natal",
+      "Brinquedos & Gadgets",
+      "Personagens & Miniaturas",
+      "Geek & Colecionáveis",
+      "Chaveiros",
+      "Decoração",
+      "Favoritos"
+    ];
 
+    const PAGE_SIZE = 20;
+    let paginaAtual = 1;
+    let currentCategory = "Todos";
+    const indicesFotos = {};
+    let toastTimer = null;
+
+    const featuredGrid = document.getElementById("featuredGrid");
+    const categoriesBar = document.getElementById("categoriesBar");
     const productsGrid = document.getElementById("productsGrid");
+    const paginacaoEl = document.getElementById("paginacaoMagik");
+    const resultsCount = document.getElementById("resultsCount");
+    const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+    const buscaInput = document.getElementById("buscaProduto");
+    const ordenarSelect = document.getElementById("ordenarProdutos");
+
     const cartCount = document.getElementById("cartCount");
     const cartItems = document.getElementById("cartItems");
     const cartTotal = document.getElementById("cartTotal");
-
     const menuBackdrop = document.getElementById("menuBackdrop");
     const sideMenu = document.getElementById("sideMenu");
     const cartBackdrop = document.getElementById("cartBackdrop");
     const cartPanel = document.getElementById("cartPanel");
 
-    // Recupera o carrinho salvo no navegador.
-    // Assim, os produtos continuam no carrinho mesmo depois de apertar F5.
-    let carrinho = JSON.parse(localStorage.getItem("magikInkCarrinho") || "[]");
-    let cartAlreadyOpened = false;
-    let currentCategory = "Todos";
-    const indicesFotos = {};
+    let favoritos = [];
+    try {
+      favoritos = JSON.parse(localStorage.getItem("magikInkFavoritos") || "[]").map(String);
+    } catch (_) {
+      favoritos = [];
+    }
 
+    let carrinho = [];
+    try {
+      const salvo = JSON.parse(localStorage.getItem("magikInkCarrinho") || "[]");
+      if (Array.isArray(salvo)) {
+        // Migra itens antigos sem quantidade e agrupa duplicados
+        salvo.forEach(item => {
+          const prodAtual = produtos.find(p => p.id === item.id);
+          const tamanho = item.tamanhoSelecionado || "Único";
+          const existente = carrinho.find(c => c.id === item.id && c.tamanhoSelecionado === tamanho);
+          if (existente) {
+            existente.qty += Number(item.qty || 1);
+          } else {
+            carrinho.push({
+              id: item.id,
+              nome: prodAtual?.nome || item.nome || "Produto",
+              foto: prodAtual?.fotos?.[0] || item.foto || item.fotos?.[0] || "",
+              tamanhoSelecionado: tamanho,
+              precoBase: Number(item.precoBase ?? item.precoSelecionado ?? prodAtual?.preco ?? item.preco ?? 0),
+              qty: Number(item.qty || 1),
+              observacao: item.observacao || ""
+            });
+          }
+        });
+      }
+    } catch (_) {
+      carrinho = [];
+    }
+
+    /* ============================================================
+       UTILITÁRIOS
+       ============================================================ */
     function dinheiro(valor) {
-      return valor.toLocaleString("pt-BR", {
+      return Number(valor || 0).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
       });
+    }
+
+    function normalizarTexto(str) {
+      return String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function whatsappUrl(message) {
       return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message);
     }
 
+    function calcularPrecoUnitario(produto, precoBase, qty) {
+      if (!produto || !Array.isArray(produto.atacado) || !produto.atacado.length) {
+        return { unitario: precoBase, descontoAplicado: false };
+      }
+      // Ordena do maior mínimo para o menor
+      const faixas = [...produto.atacado].sort((a, b) => b.min - a.min);
+      for (const faixa of faixas) {
+        if (qty >= faixa.min) {
+          return { unitario: faixa.preco, descontoAplicado: true, faixaMin: faixa.min };
+        }
+      }
+      return { unitario: precoBase, descontoAplicado: false };
+    }
+
+    function isFavorito(id) {
+      return favoritos.includes(String(id));
+    }
+
+    function mostrarToast(msg) {
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    /* ============================================================
+       DESTAQUES DA LOJA (3 ITENS)
+       ============================================================ */
+    function renderDestaques() {
+      const destaques = produtos.filter(p => p.destaque).slice(0, 3);
+      featuredGrid.innerHTML = destaques.map(p => {
+        const ehBoneco = Boolean(p.destaqueAcaoPersonalizar);
+        const precoTexto = ehBoneco
+          ? `<small>A partir de</small>${dinheiro(p.preco)}`
+          : dinheiro(p.preco);
+
+        return `
+          <article class="featured-card">
+            <span class="featured-ribbon">${escapeHtml(p.destaqueBadge || "★ Destaque")}</span>
+            <div class="featured-media ${p.containFit ? "contain-fit" : ""}">
+              <img src="${escapeHtml(p.fotos[0])}"
+                   alt="${escapeHtml(p.nome)}"
+                   loading="eager"
+                   decoding="async"
+                   ${p.imgPosition ? `style="object-position:${p.imgPosition};"` : ""}
+                   onclick="ampliarImagem('${p.fotos[0].replace(/'/g, "\\'")}', '${p.nome.replace(/'/g, "\\'")}')">
+            </div>
+            <div class="featured-body">
+              <div class="featured-tag">${escapeHtml(p.categoria)}</div>
+              <h3>${escapeHtml(p.nome)}</h3>
+              <p>${escapeHtml(p.descricao)}</p>
+              <div class="featured-price">${precoTexto}</div>
+              <div class="featured-actions">
+                ${ehBoneco ? `
+                  <a href="#personalizacao" class="btn btn-cart">Montar meu boneco</a>
+                  <button type="button" class="btn btn-loja" onclick="ampliarImagem('Imagens/boneco-personalizado-tabela.webp', 'Cardápio de Preços — Bonecos 3D Personalizados')">Tabela</button>
+                ` : `
+                  <button type="button" class="btn btn-cart" onclick="adicionarCarrinho(${p.id}, this)">Adicionar ao pedido</button>
+                  <button type="button" class="btn btn-loja" onclick="abrirDetalhesProduto(${p.id})">Detalhes</button>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ============================================================
+       CATEGORIAS COM CONTADOR
+       ============================================================ */
+    function renderCategorias() {
+      categoriesBar.innerHTML = CATEGORIAS_ORDEM.map(cat => {
+        let count = 0;
+        if (cat === "Todos") count = produtos.length;
+        else if (cat === "Favoritos") count = favoritos.length;
+        else count = produtos.filter(p => p.categoria === cat).length;
+
+        const label = cat === "Favoritos" ? "♥ Favoritos" : cat;
+        return `
+          <button type="button"
+                  class="category-btn ${currentCategory === cat ? "active" : ""}"
+                  data-category="${escapeHtml(cat)}"
+                  onclick="selecionarCategoria('${cat.replace(/'/g, "\\'")}')">
+            <span>${label}</span>
+            <span class="cat-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selecionarCategoria(cat, rolar = false) {
+      currentCategory = cat;
+      paginaAtual = 1;
+      renderCategorias();
+      renderProducts();
+      if (rolar) {
+        document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    /* ============================================================
+       FILTRO, ORDENAÇÃO, PAGINAÇÃO E RENDERIZAÇÃO DOS PRODUTOS
+       ============================================================ */
+    function obterFiltrados() {
+      const busca = normalizarTexto(buscaInput?.value?.trim() || "");
+      const ordem = ordenarSelect?.value || "padrao";
+
+      let lista = produtos.filter(p => {
+        if (currentCategory === "Favoritos") {
+          if (!isFavorito(p.id)) return false;
+        } else if (currentCategory !== "Todos") {
+          if (p.categoria !== currentCategory) return false;
+        }
+
+        if (!busca) return true;
+        const alvo = normalizarTexto(`${p.nome} ${p.categoria} ${p.descricao} ${p.tags || ""}`);
+        return busca.split(/\s+/).every(termo => alvo.includes(termo));
+      });
+
+      // Sempre trabalha em uma cópia para nunca corromper a ordem padrão!
+      lista = [...lista];
+      if (ordem === "padrao" && currentCategory === "Todos" && !busca) {
+        // Evita repetir visualmente os 3 destaques logo abaixo da seção Destaques
+        const normais = lista.filter(p => !p.destaque);
+        const dest = lista.filter(p => p.destaque);
+        lista = [...normais.slice(0, 6), ...dest, ...normais.slice(6)];
+      } else if (ordem === "menor") lista.sort((a, b) => a.preco - b.preco);
+      else if (ordem === "maior") lista.sort((a, b) => b.preco - a.preco);
+      else if (ordem === "az") lista.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+      else if (ordem === "za") lista.sort((a, b) => b.nome.localeCompare(a.nome, "pt-BR"));
+
+      return lista;
+    }
+
+    function renderPaginacao(total) {
+      const totalPaginas = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      paginaAtual = Math.min(Math.max(1, paginaAtual), totalPaginas);
+
+      if (total <= PAGE_SIZE) {
+        paginacaoEl.innerHTML = "";
+        return;
+      }
+
+      let botoes = `<button type="button" ${paginaAtual <= 1 ? "disabled" : ""} onclick="irParaPagina(${paginaAtual - 1})" aria-label="Página anterior">‹</button>`;
+
+      for (let i = 1; i <= totalPaginas; i++) {
+        botoes += `<button type="button" class="${i === paginaAtual ? "active" : ""}" onclick="irParaPagina(${i})">${i}</button>`;
+      }
+
+      botoes += `<button type="button" ${paginaAtual >= totalPaginas ? "disabled" : ""} onclick="irParaPagina(${paginaAtual + 1})" aria-label="Próxima página">›</button>`;
+      botoes += `<span class="pagina-info">Página ${paginaAtual} de ${totalPaginas}</span>`;
+
+      paginacaoEl.innerHTML = botoes;
+    }
+
+    function irParaPagina(num) {
+      paginaAtual = num;
+      renderProducts();
+      document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
     function renderProducts() {
-      const filtrados = currentCategory === "Todos"
-        ? produtos
-        : produtos.filter(p => p.categoria === currentCategory);
+      const filtrados = obterFiltrados();
+      const total = filtrados.length;
+      const temFiltroAtivo = currentCategory !== "Todos" || (buscaInput?.value?.trim() || "") !== "";
 
-      const ordem = document.getElementById("ordenarProdutos")?.value || "padrao";
+      clearFiltersBtn.classList.toggle("visible", temFiltroAtivo);
+      renderPaginacao(total);
 
-if (ordem === "menor") {
-  filtrados.sort((a, b) => a.preco - b.preco);
-}
+      const inicio = (paginaAtual - 1) * PAGE_SIZE;
+      const pagina = filtrados.slice(inicio, inicio + PAGE_SIZE);
 
-if (ordem === "maior") {
-  filtrados.sort((a, b) => b.preco - a.preco);
-}
+      if (total === 0) {
+        resultsCount.textContent = "Nenhum produto encontrado.";
+        productsGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum produto encontrado</h3>
+            <p>${currentCategory === "Favoritos"
+              ? "Você ainda não salvou nenhum produto nos favoritos. Clique no coração ♡ nos cards para salvar!"
+              : "Tente buscar por outro termo ou limpar os filtros ativos."}</p>
+            <button type="button" class="btn btn-cart" onclick="limparFiltros()">Ver todos os produtos</button>
+          </div>
+        `;
+        return;
+      }
 
-if (ordem === "az") {
-  filtrados.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
-}
+      const fim = Math.min(inicio + pagina.length, total);
+      resultsCount.textContent = `Exibindo ${inicio + 1}–${fim} de ${total} ${total === 1 ? "produto" : "produtos"}`;
 
-if (ordem === "za") {
-  filtrados.sort((a, b) => b.nome.localeCompare(a.nome, "pt-BR"));
-}
-
-productsGrid.innerHTML = "";
-
-filtrados.forEach(produto => {
+      productsGrid.innerHTML = pagina.map(produto => {
         if (indicesFotos[produto.id] === undefined) {
           indicesFotos[produto.id] = 0;
         }
+        const fotoIdx = indicesFotos[produto.id];
+        const fotoAtual = produto.fotos[fotoIdx] || produto.fotos[0];
+        const temVariasOpcoes = produto.tamanhos && Object.keys(produto.tamanhos).length > 1;
+        const primeiroTamanho = temVariasOpcoes ? Object.keys(produto.tamanhos)[0] : null;
+        const precoInicial = temVariasOpcoes ? produto.tamanhos[primeiroTamanho] : produto.preco;
 
-        const tamanhos = produto.tamanhos || { "Único": produto.preco };
-        const primeiroTamanho = Object.keys(tamanhos)[0];
-        const precoInicial = tamanhos[primeiroTamanho];
+        const badges = [];
+        if (produto.destaque) badges.push(`<span class="card-badge gold">★ Destaque</span>`);
+        else if (produto.novo) badges.push(`<span class="card-badge gold">Novo</span>`);
+        if (produto.atacado) badges.push(`<span class="card-badge">Atacado</span>`);
 
-        const card = document.createElement("article");
-        card.className = "product-card";
-        card.innerHTML = `
-          <div class="product-images">
-            <img id="img-${produto.id}"
-                 class="image-zoom"
-                 src="${produto.fotos[indicesFotos[produto.id]]}"
-                 alt="${produto.nome}"
-                 onclick="ampliarImagem('${produto.fotos[indicesFotos[produto.id]]}', '${produto.nome.replace(/'/g, "\\'")}')"
-                 onerror="this.src='https://placehold.co/900x900/111111/C9A45C?text=ADICIONE+A+IMAGEM'">
-
-            ${produto.fotos.length > 1 ? `
-              <button class="image-arrow prev" onclick="mudarFoto(${produto.id}, -1)" aria-label="Foto anterior">‹</button>
-              <button class="image-arrow next" onclick="mudarFoto(${produto.id}, 1)" aria-label="Próxima foto">›</button>
-              <div class="dots">
-                ${produto.fotos.map((_, i) => `
-                  <button class="dot ${i === indicesFotos[produto.id] ? "active" : ""}"
-                          onclick="irParaFoto(${produto.id}, ${i})"
-                          aria-label="Ir para foto ${i + 1}"></button>
-                `).join("")}
-              </div>
-            ` : ""}
+        const atacadoHtml = produto.atacado ? `
+          <div class="atacado-box">
+            <strong>Desconto no atacado (automático no carrinho)</strong>
+            1 un.: ${dinheiro(produto.preco)} • ${[...produto.atacado].sort((a, b) => a.min - b.min).map(f => f.texto).join(" • ")}
           </div>
+        ` : "";
 
-          <div class="product-info">
-            <div class="product-category">${produto.categoria}</div>
-            <h3 class="product-name">${produto.nome}</h3>
-            <p class="product-description">${produto.descricao}</p>
+        const tamanhoHtml = temVariasOpcoes ? `
+          <div class="size-selector">
+            <label for="size-${produto.id}">Escolha o modelo / tamanho</label>
+            <select id="size-${produto.id}" onchange="atualizarPrecoProduto(${produto.id})">
+              ${Object.entries(produto.tamanhos).map(([tamanho, preco], idx) => `
+                <option value="${escapeHtml(tamanho)}" data-price="${preco}" ${idx === 0 ? "selected" : ""}>
+                  ${escapeHtml(tamanho)} — ${dinheiro(preco)}
+                </option>
+              `).join("")}
+            </select>
+          </div>
+        ` : (produto.tamanhoLabel ? `<span class="spec-pill">Tamanho: ${escapeHtml(produto.tamanhoLabel)}</span>` : "");
 
-            <div class="size-selector">
-              <label for="size-${produto.id}">Escolha o tamanho</label>
-              <select id="size-${produto.id}" onchange="atualizarPrecoProduto(${produto.id})">
-                ${Object.entries(tamanhos).map(([tamanho, preco]) => `
-                  <option value="${tamanho}" data-price="${preco}" ${tamanho === primeiroTamanho ? "selected" : ""}>
-                    ${tamanho} — ${dinheiro(preco)}
-                  </option>
-                `).join("")}
-              </select>
-            </div>
+        return `
+          <article class="product-card" data-id="${produto.id}">
+            <div class="product-images ${produto.containFit ? "contain-fit" : ""}">
+              ${badges.length ? `<div class="card-badges">${badges.join("")}</div>` : ""}
 
-            <div class="product-price" id="price-${produto.id}">
-              ${dinheiro(precoInicial)}
-            </div>
-
-            <div class="product-actions">
-              <button class="btn btn-cart" onclick="adicionarCarrinho(${produto.id})">
-                Adicionar ao pedido
+              <button type="button"
+                      class="fav-btn ${isFavorito(produto.id) ? "active" : ""}"
+                      data-fav-id="${produto.id}"
+                      onclick="toggleFavorito(${produto.id})"
+                      aria-label="Favoritar ${escapeHtml(produto.nome)}">
+                ${isFavorito(produto.id) ? "♥" : "♡"}
               </button>
 
-              ${produto.personalizavel ? `
-                <button class="btn btn-custom" onclick="personalizarProduto(${produto.id})">
-                  Personalizar este personagem
-                </button>
+              <img id="img-${produto.id}"
+                   class="image-zoom"
+                   src="${escapeHtml(fotoAtual)}"
+                   alt="${escapeHtml(produto.nome)}"
+                   loading="lazy"
+                   decoding="async"
+                   ${produto.imgPosition ? `style="object-position:${produto.imgPosition};"` : ""}
+                   onclick="ampliarImagemProduto(${produto.id})"
+                   onerror="this.src='https://placehold.co/800x800/111111/C9A45C?text=MAGIK+INK'">
+
+              ${produto.fotos.length > 1 ? `
+                <button type="button" class="image-arrow prev" onclick="mudarFoto(${produto.id}, -1)" aria-label="Foto anterior">‹</button>
+                <button type="button" class="image-arrow next" onclick="mudarFoto(${produto.id}, 1)" aria-label="Próxima foto">›</button>
+                <div class="dots" id="dots-${produto.id}">
+                  ${produto.fotos.map((_, i) => `
+                    <button type="button"
+                            class="dot ${i === fotoIdx ? "active" : ""}"
+                            onclick="irParaFoto(${produto.id}, ${i})"
+                            aria-label="Ir para foto ${i + 1}"></button>
+                  `).join("")}
+                </div>
               ` : ""}
             </div>
-          </div>
-        `;
 
-        productsGrid.appendChild(card);
-      });
+            <div class="product-info">
+              <div class="product-category">${escapeHtml(produto.categoria)}</div>
+              <h3 class="product-name">${escapeHtml(produto.nome)}</h3>
+              <p class="product-description">${escapeHtml(produto.descricao)}</p>
+
+              ${atacadoHtml}
+              ${tamanhoHtml}
+
+              <div class="product-price" id="price-${produto.id}">
+                ${temVariasOpcoes ? `<small>A partir de</small>` : ""}${dinheiro(precoInicial)}
+              </div>
+
+              <div class="product-actions">
+                <button type="button" class="btn btn-cart" onclick="adicionarCarrinho(${produto.id}, this)">
+                  Adicionar ao pedido
+                </button>
+                <button type="button" class="btn btn-loja" onclick="abrirDetalhesProduto(${produto.id})">
+                  Detalhes
+                </button>
+                ${produto.personalizavel ? `
+                  <button type="button" class="btn btn-custom btn-full" onclick="personalizarProduto(${produto.id})">
+                    Personalizar pelo WhatsApp
+                  </button>
+                ` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
+    function limparFiltros() {
+      currentCategory = "Todos";
+      if (buscaInput) buscaInput.value = "";
+      if (ordenarSelect) ordenarSelect.value = "padrao";
+      paginaAtual = 1;
+      renderCategorias();
+      renderProducts();
+    }
+
+    /* ============================================================
+       TROCA DE FOTOS SEM RECARREGAR A GRADE INTEIRA
+       ============================================================ */
+    function atualizarFotoCard(id) {
+      const produto = produtos.find(p => p.id === id);
+      if (!produto) return;
+      const idx = indicesFotos[id] || 0;
+      const img = document.getElementById(`img-${id}`);
+      if (img) {
+        img.src = produto.fotos[idx];
+      }
+      const dotsWrap = document.getElementById(`dots-${id}`);
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll(".dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === idx);
+        });
+      }
+    }
+
+    function mudarFoto(id, direcao) {
+      const produto = produtos.find(p => p.id === id);
+      if (!produto || produto.fotos.length <= 1) return;
+      let idx = (indicesFotos[id] || 0) + direcao;
+      if (idx < 0) idx = produto.fotos.length - 1;
+      if (idx >= produto.fotos.length) idx = 0;
+      indicesFotos[id] = idx;
+      atualizarFotoCard(id);
+    }
+
+    function irParaFoto(id, indice) {
+      indicesFotos[id] = indice;
+      atualizarFotoCard(id);
+    }
+
+    function ampliarImagemProduto(id) {
+      const produto = produtos.find(p => p.id === id);
+      if (!produto) return;
+      const idx = indicesFotos[id] || 0;
+      ampliarImagem(produto.fotos[idx], produto.nome);
+    }
+
+    function atualizarPrecoProduto(id) {
+      const select = document.getElementById(`size-${id}`);
+      const price = document.getElementById(`price-${id}`);
+      if (!select || !price) return;
+      const option = select.options[select.selectedIndex];
+      price.textContent = dinheiro(Number(option.dataset.price));
+    }
+
+    /* ============================================================
+       FAVORITOS
+       ============================================================ */
+    function toggleFavorito(id) {
+      const key = String(id);
+      const pos = favoritos.indexOf(key);
+      if (pos >= 0) favoritos.splice(pos, 1);
+      else favoritos.push(key);
+
+      localStorage.setItem("magikInkFavoritos", JSON.stringify(favoritos));
+
+      document.querySelectorAll(`[data-fav-id="${key}"]`).forEach(btn => {
+        const fav = favoritos.includes(key);
+        btn.classList.toggle("active", fav);
+        btn.textContent = fav ? "♥" : "♡";
+      });
+
+      renderCategorias();
+      if (currentCategory === "Favoritos") {
+        renderProducts();
+      }
+    }
+
+    /* ============================================================
+       MODAL DE DETALHES DO PRODUTO
+       ============================================================ */
+    function abrirDetalhesProduto(id) {
+      const p = produtos.find(x => x.id === id);
+      if (!p) return;
+
+      const temVariasOpcoes = p.tamanhos && Object.keys(p.tamanhos).length > 1;
+      const precoRef = temVariasOpcoes ? Object.values(p.tamanhos)[0] : p.preco;
+
+      const atacadoHtml = p.atacado ? `
+        <div class="atacado-box" style="margin-top:12px;">
+          <strong>Tabela de Atacado (desconto automático no carrinho)</strong>
+          1 unidade: ${dinheiro(p.preco)}<br>
+          ${[...p.atacado].sort((a, b) => a.min - b.min).map(f => f.texto).join("<br>")}
+        </div>
+      ` : "";
+
+      const selectHtml = temVariasOpcoes ? `
+        <div class="size-selector" style="margin-top:14px;">
+          <label for="modal-size-${p.id}">Modelo / Tamanho</label>
+          <select id="modal-size-${p.id}" onchange="document.getElementById('modal-price-${p.id}').textContent = dinheiro(Number(this.options[this.selectedIndex].dataset.price))">
+            ${Object.entries(p.tamanhos).map(([t, v], idx) => `
+              <option value="${escapeHtml(t)}" data-price="${v}" ${idx === 0 ? "selected" : ""}>${escapeHtml(t)} — ${dinheiro(v)}</option>
+            `).join("")}
+          </select>
+        </div>
+      ` : "";
+
+      const thumbsHtml = p.fotos.length > 1 ? `
+        <div class="modal-thumbs">
+          ${p.fotos.map((f, i) => `
+            <img src="${escapeHtml(f)}"
+                 alt="${escapeHtml(p.nome)} - foto ${i + 1}"
+                 class="${i === 0 ? "active" : ""}"
+                 onclick="trocarFotoModal(this, '${f.replace(/'/g, "\\'")}')">
+          `).join("")}
+        </div>
+      ` : "";
+
+      document.getElementById("conteudoDetalhesMagik").innerHTML = `
+        <div class="modal-detail-grid">
+          <div>
+            <img id="modalMainImg"
+                 class="modal-main-img"
+                 src="${escapeHtml(p.fotos[0])}"
+                 alt="${escapeHtml(p.nome)}"
+                 onclick="ampliarImagem(this.src, '${p.nome.replace(/'/g, "\\'")}')">
+            ${thumbsHtml}
+          </div>
+          <div>
+            <div class="product-category">${escapeHtml(p.categoria)}</div>
+            <h2 style="font-family:Georgia,serif;color:#f1d79e;margin-bottom:10px;font-size:1.65rem;">${escapeHtml(p.nome)}</h2>
+            <p style="color:#b6b6b6;line-height:1.6;margin-bottom:12px;">${escapeHtml(p.descricao)}</p>
+            ${p.tamanhoLabel ? `<span class="spec-pill">Tamanho: ${escapeHtml(p.tamanhoLabel)}</span>` : ""}
+            ${atacadoHtml}
+            ${selectHtml}
+            <div class="product-price" id="modal-price-${p.id}" style="font-size:1.55rem;margin:14px 0 18px;">
+              ${dinheiro(precoRef)}
+            </div>
+            <div style="display:grid;gap:10px;">
+              <button type="button" class="btn btn-cart" onclick="adicionarDoModal(${p.id})">
+                Adicionar ao pedido
+              </button>
+              ${p.personalizavel ? `
+                <button type="button" class="btn btn-custom" onclick="personalizarProduto(${p.id}, true)">
+                  Personalizar pelo WhatsApp
+                </button>
+              ` : ""}
+              <button type="button" class="btn btn-loja" data-fav-id="${p.id}" onclick="toggleFavorito(${p.id})">
+                ${isFavorito(p.id) ? "♥ Salvo nos favoritos" : "♡ Salvar nos favoritos"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modalDetalhesMagik").classList.add("aberto");
+      document.body.style.overflow = "hidden";
+    }
+
+    function trocarFotoModal(thumb, src) {
+      const main = document.getElementById("modalMainImg");
+      if (main) main.src = src;
+      thumb.parentElement.querySelectorAll("img").forEach(i => i.classList.remove("active"));
+      thumb.classList.add("active");
+    }
+
+    function fecharDetalhesProduto() {
+      document.getElementById("modalDetalhesMagik")?.classList.remove("aberto");
+      document.body.style.overflow = "";
+    }
+
+    function adicionarDoModal(id) {
+      const produto = produtos.find(p => p.id === id);
+      if (!produto) return;
+      const select = document.getElementById(`modal-size-${id}`);
+      const tamanho = select ? select.value : (produto.tamanhoLabel || "Único");
+      const precoBase = select ? Number(select.options[select.selectedIndex].dataset.price) : produto.preco;
+      adicionarItemAoCarrinho(produto, tamanho, precoBase);
+      fecharDetalhesProduto();
+    }
+
+    /* ============================================================
+       VISUALIZADOR DE IMAGEM EM TELA CHEIA
+       ============================================================ */
     function ampliarImagem(src, nome) {
       const modal = document.getElementById("imageModal");
       const imagem = document.getElementById("imageModalImg");
-
       imagem.src = src;
       imagem.alt = nome || "Imagem ampliada";
       modal.classList.add("open");
       document.body.style.overflow = "hidden";
     }
 
-    function fecharImagem(event) {
-      // Fecha clicando no fundo ou no X, mas não ao clicar na própria imagem.
+    function fecharImagem(ev) {
       if (
-        event &&
-        event.target &&
-        event.target.id !== "imageModal" &&
-        !event.target.classList.contains("image-modal-close")
+        ev &&
+        ev.target &&
+        ev.target.id !== "imageModal" &&
+        !ev.target.classList.contains("image-modal-close")
       ) {
         return;
       }
-
       const modal = document.getElementById("imageModal");
       const imagem = document.getElementById("imageModalImg");
-
       modal.classList.remove("open");
       imagem.src = "";
-      document.body.style.overflow = "";
-    }
-
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") {
-        fecharImagem({ target: document.getElementById("imageModal") });
+      if (!document.getElementById("modalDetalhesMagik").classList.contains("aberto")) {
+        document.body.style.overflow = "";
       }
-    });
-
-    function atualizarPrecoProduto(id) {
-      const select = document.getElementById(`size-${id}`);
-      const price = document.getElementById(`price-${id}`);
-      if (!select || !price) return;
-
-      const option = select.options[select.selectedIndex];
-      price.textContent = dinheiro(Number(option.dataset.price));
     }
 
-    function mudarFoto(id, direcao) {
-      const produto = produtos.find(p => p.id === id);
-      if (!produto || produto.fotos.length <= 1) return;
-
-      let indice = indicesFotos[id] + direcao;
-
-      if (indice < 0) indice = produto.fotos.length - 1;
-      if (indice >= produto.fotos.length) indice = 0;
-
-      indicesFotos[id] = indice;
-      renderProducts();
+    /* ============================================================
+       CARRINHO COM QUANTIDADE E ATACADO AUTOMÁTICO
+       ============================================================ */
+    function salvarCarrinho() {
+      localStorage.setItem("magikInkCarrinho", JSON.stringify(carrinho));
     }
 
-    function irParaFoto(id, indice) {
-      indicesFotos[id] = indice;
-      renderProducts();
+    function adicionarItemAoCarrinho(produto, tamanho, precoBase, observacao = "") {
+      const existente = carrinho.find(
+        item => item.id === produto.id && item.tamanhoSelecionado === tamanho && (item.observacao || "") === observacao
+      );
+
+      if (existente) {
+        existente.qty += 1;
+      } else {
+        carrinho.push({
+          id: produto.id,
+          nome: produto.nome,
+          foto: produto.fotos[0],
+          tamanhoSelecionado: tamanho,
+          precoBase: Number(precoBase),
+          qty: 1,
+          observacao
+        });
+      }
+
+      salvarCarrinho();
+      atualizarCarrinho();
+      cartCount.classList.add("bump");
+      setTimeout(() => cartCount.classList.remove("bump"), 220);
+      mostrarToast(`"${produto.nome}" adicionado ao pedido!`);
     }
 
-    function adicionarCarrinho(id) {
+    function adicionarCarrinho(id, btnEl) {
       const produto = produtos.find(p => p.id === id);
       if (!produto) return;
 
       const select = document.getElementById(`size-${id}`);
-      const tamanho = select ? select.value : "Único";
-      const preco = produto.tamanhos ? Number(select.options[select.selectedIndex].dataset.price) : produto.preco;
+      const tamanho = select ? select.value : (produto.tamanhoLabel || "Único");
+      const precoBase = select ? Number(select.options[select.selectedIndex].dataset.price) : produto.preco;
 
-      carrinho.push({
-        ...produto,
-        tamanhoSelecionado: tamanho,
-        precoSelecionado: preco
-      });
+      adicionarItemAoCarrinho(produto, tamanho, precoBase);
 
-      salvarCarrinho();
-      atualizarCarrinho();
-
+      // Animação suave voando até o carrinho
       const botaoCarrinho = document.getElementById("openCart");
-      const img = event?.target?.closest(".product-card")?.querySelector(".product-images img");
+      const card = btnEl?.closest(".product-card, .featured-card");
+      const img = card?.querySelector("img");
 
       if (img && botaoCarrinho) {
         const clone = img.cloneNode(true);
@@ -1725,30 +3500,35 @@ filtrados.forEach(produto => {
           top: ${r1.top}px;
           width: ${r1.width}px;
           height: ${r1.height}px;
-          object-fit: contain;
+          object-fit: cover;
+          border-radius: 12px;
           z-index: 99999;
           pointer-events: none;
-          transition: all .7s cubic-bezier(.2,.8,.2,1);
+          transition: all .65s cubic-bezier(.2,.8,.2,1);
         `;
-
         document.body.appendChild(clone);
 
         requestAnimationFrame(() => {
-          clone.style.left = `${r2.left + r2.width / 2 - 20}px`;
-          clone.style.top = `${r2.top + r2.height / 2 - 20}px`;
-          clone.style.width = "40px";
-          clone.style.height = "40px";
-          clone.style.opacity = "0.3";
+          clone.style.left = `${r2.left + r2.width / 2 - 18}px`;
+          clone.style.top = `${r2.top + r2.height / 2 - 18}px`;
+          clone.style.width = "36px";
+          clone.style.height = "36px";
+          clone.style.opacity = "0.25";
           clone.style.transform = "scale(.4)";
         });
 
-        setTimeout(() => clone.remove(), 750);
+        setTimeout(() => clone.remove(), 700);
       }
+    }
 
-      if (!cartAlreadyOpened) {
-        abrirCarrinho();
-        cartAlreadyOpened = true;
+    function alterarQuantidadeCarrinho(index, delta) {
+      if (!carrinho[index]) return;
+      carrinho[index].qty += delta;
+      if (carrinho[index].qty <= 0) {
+        carrinho.splice(index, 1);
       }
+      salvarCarrinho();
+      atualizarCarrinho();
     }
 
     function removerCarrinho(index) {
@@ -1757,12 +3537,9 @@ filtrados.forEach(produto => {
       atualizarCarrinho();
     }
 
-    function salvarCarrinho() {
-      localStorage.setItem("magikInkCarrinho", JSON.stringify(carrinho));
-    }
-
     function atualizarCarrinho() {
-      cartCount.textContent = carrinho.length;
+      const totalItens = carrinho.reduce((acc, item) => acc + item.qty, 0);
+      cartCount.textContent = totalItens;
 
       if (carrinho.length === 0) {
         cartItems.innerHTML = `<div class="empty-cart">Seu pedido está vazio.</div>`;
@@ -1770,68 +3547,192 @@ filtrados.forEach(produto => {
         return;
       }
 
-      cartItems.innerHTML = carrinho.map((produto, index) => `
-        <div class="cart-item">
-          <img src="${produto.fotos[0]}" alt="${produto.nome}">
-          <div>
-            <h3>${produto.nome}</h3>
-            <p>${produto.tamanhoSelecionado || "Único"} — ${dinheiro(produto.precoSelecionado ?? produto.preco)}</p>
+      let somaTotal = 0;
+
+      cartItems.innerHTML = carrinho.map((item, index) => {
+        const prod = produtos.find(p => p.id === item.id);
+        const calc = calcularPrecoUnitario(prod, item.precoBase, item.qty);
+        const subtotal = calc.unitario * item.qty;
+        somaTotal += subtotal;
+
+        const precoLinha = calc.descontoAplicado
+          ? `<s style="opacity:.55;margin-right:4px;">${dinheiro(item.precoBase)}</s> <strong style="color:#fff;">${dinheiro(calc.unitario)}</strong>/un.`
+          : `${dinheiro(calc.unitario)}/un.`;
+
+        return `
+          <div class="cart-item">
+            <img src="${escapeHtml(item.foto)}" alt="${escapeHtml(item.nome)}">
+            <div>
+              <h3>${escapeHtml(item.nome)}</h3>
+              <p>${escapeHtml(item.tamanhoSelecionado)} — ${precoLinha}</p>
+              ${item.observacao ? `<p style="color:#d6bc84;margin-top:3px;">Ideia: ${escapeHtml(item.observacao)}</p>` : ""}
+              ${calc.descontoAplicado ? `<span class="cart-discount-tag">Desconto atacado (${calc.faixaMin}+ un.)</span>` : ""}
+              <div class="cart-qty">
+                <button type="button" onclick="alterarQuantidadeCarrinho(${index}, -1)" aria-label="Diminuir quantidade">−</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="alterarQuantidadeCarrinho(${index}, 1)" aria-label="Aumentar quantidade">+</button>
+                <span style="margin-left:auto;color:var(--dourado-claro);font-size:.86rem;">${dinheiro(subtotal)}</span>
+              </div>
+            </div>
+            <button type="button" class="remove-item" onclick="removerCarrinho(${index})" aria-label="Remover item">×</button>
           </div>
-          <button class="remove-item" onclick="removerCarrinho(${index})" aria-label="Remover">×</button>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
-      const total = carrinho.reduce(
-        (soma, produto) => soma + (produto.precoSelecionado ?? produto.preco),
-        0
-      );
-
-      cartTotal.textContent = dinheiro(total);
+      cartTotal.textContent = dinheiro(somaTotal);
     }
 
-    function personalizarProduto(id) {
+    function personalizarProduto(id, fromModal = false) {
       const produto = produtos.find(p => p.id === id);
       if (!produto) return;
 
-      const select = document.getElementById(`size-${id}`);
-      const tamanho = select ? select.value : "Único";
-      const preco = produto.tamanhos ? Number(select.options[select.selectedIndex].dataset.price) : produto.preco;
+      const select = document.getElementById(fromModal ? `modal-size-${id}` : `size-${id}`);
+      const tamanho = select ? select.value : (produto.tamanhoLabel || "Único");
+      const preco = select ? Number(select.options[select.selectedIndex].dataset.price) : produto.preco;
 
-      const mensagem =
-        `Olá! Vim pelo site da Magik Ink e quero personalizar o produto "${produto.nome}".%0A` +
-        `Tamanho: ${tamanho}%0A` +
-        `Preço de referência: ${dinheiro(preco)}%0A` +
-        `Gostaria de saber as possibilidades de personalização e disponibilidade.`;
-
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(
+      const texto =
         `Olá! Vim pelo site da Magik Ink e quero personalizar o produto "${produto.nome}".\n` +
-        `Tamanho: ${tamanho}\n` +
+        `Opção / Tamanho: ${tamanho}\n` +
         `Preço de referência: ${dinheiro(preco)}\n` +
-        `Gostaria de saber as possibilidades de personalização e disponibilidade.`
-      ), "_blank");
+        `Gostaria de enviar minha ideia e fotos para orçamento!`;
+
+      window.open(whatsappUrl(texto), "_blank", "noopener,noreferrer");
     }
 
     function enviarPedido() {
-      if (carrinho.length === 0) return;
+      if (carrinho.length === 0) {
+        mostrarToast("Adicione pelo menos um item ao pedido primeiro.");
+        return;
+      }
 
-      const linhas = carrinho.map((produto, i) =>
-        `${i + 1}. ${produto.nome} — ${produto.tamanhoSelecionado || "Único"} — ${dinheiro(produto.precoSelecionado ?? produto.preco)}`
-      );
-
-      const total = carrinho.reduce(
-        (soma, produto) => soma + (produto.precoSelecionado ?? produto.preco),
-        0
-      );
+      let total = 0;
+      const linhas = carrinho.map((item, i) => {
+        const prod = produtos.find(p => p.id === item.id);
+        const calc = calcularPrecoUnitario(prod, item.precoBase, item.qty);
+        const sub = calc.unitario * item.qty;
+        total += sub;
+        const obs = item.observacao ? ` | Ideia: ${item.observacao}` : "";
+        const tagAtacado = calc.descontoAplicado ? " (atacado)" : "";
+        return `${i + 1}. ${item.qty}x ${item.nome} (${item.tamanhoSelecionado}) — ${dinheiro(calc.unitario)}/un.${tagAtacado} = ${dinheiro(sub)}${obs}`;
+      });
 
       const mensagem =
-        "Olá! Vim pelo site da Magik Ink e gostaria de enviar meu pedido.%0A%0A" +
-        linhas.join("%0A") +
-        `%0A%0ATotal: ${dinheiro(total)}%0A%0A` +
-        "Gostaria de confirmar disponibilidade e combinar o pagamento.";
+        "Olá! Vim pelo site da Magik Ink e gostaria de enviar meu pedido:\n\n" +
+        linhas.join("\n") +
+        `\n\nTotal estimado: ${dinheiro(total)}\n\n` +
+        "Gostaria de confirmar disponibilidade, prazo e combinar o pagamento.";
 
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + mensagem, "_blank");
+      window.open(whatsappUrl(mensagem), "_blank", "noopener,noreferrer");
     }
 
+    /* ============================================================
+       CARDÁPIO INTERATIVO — FAÇA SEU BONECO PERSONALIZADO
+       ============================================================ */
+    function inicializarPersonalizacao() {
+      const grid = document.getElementById("customPriceMenu");
+      const select = document.getElementById("customSize");
+      if (!grid || !select) return;
+
+      select.innerHTML = BONECO_OPCOES.map((opt, idx) => `
+        <option value="${escapeHtml(opt.label)}" data-price="${opt.preco}" ${idx === 2 ? "selected" : ""}>
+          ${escapeHtml(opt.label)} — ${dinheiro(opt.preco)}
+        </option>
+      `).join("");
+
+      grid.innerHTML = BONECO_OPCOES.map((opt, idx) => `
+        <button type="button"
+                class="price-tier ${idx === 2 ? "selected" : ""} ${opt.fullSpan ? "full-span" : ""}"
+                data-tier-idx="${idx}"
+                onclick="selecionarTierBoneco(${idx})">
+          <div class="price-tier-top">
+            <span class="price-tier-name">${escapeHtml(opt.short)}</span>
+            <span class="price-tier-val">${dinheiro(opt.preco)}</span>
+          </div>
+          <div class="price-tier-note">${escapeHtml(opt.nota)}</div>
+        </button>
+      `).join("");
+
+      select.addEventListener("change", () => {
+        const idx = select.selectedIndex;
+        grid.querySelectorAll(".price-tier").forEach((btn, i) => {
+          btn.classList.toggle("selected", i === idx);
+        });
+      });
+
+      document.getElementById("customSend").addEventListener("click", () => {
+        const ideia = document.getElementById("customIdea").value.trim();
+        const opt = BONECO_OPCOES[select.selectedIndex] || BONECO_OPCOES[2];
+
+        if (!ideia) {
+          alert("Conte brevemente como você imagina seu boneco personalizado.");
+          document.getElementById("customIdea").focus();
+          return;
+        }
+
+        const msg =
+          "Olá! Vim pelo site da Magik Ink e quero criar meu Boneco 3D Personalizado!\n\n" +
+          `Modelo escolhido: ${opt.label}\n` +
+          `Valor de referência: ${dinheiro(opt.preco)}\n` +
+          `Minha ideia: ${ideia}\n\n` +
+          "Posso enviar as fotos de referência por aqui?";
+
+        window.open(whatsappUrl(msg), "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById("customAddCart").addEventListener("click", () => {
+        const ideia = document.getElementById("customIdea").value.trim();
+        const opt = BONECO_OPCOES[select.selectedIndex] || BONECO_OPCOES[2];
+        const bonecoProduto = produtos.find(p => p.id === 101);
+        if (!bonecoProduto) return;
+        adicionarItemAoCarrinho(bonecoProduto, opt.label, opt.preco, ideia);
+      });
+    }
+
+    function selecionarTierBoneco(idx) {
+      const select = document.getElementById("customSize");
+      const grid = document.getElementById("customPriceMenu");
+      if (select) select.selectedIndex = idx;
+      if (grid) {
+        grid.querySelectorAll(".price-tier").forEach((btn, i) => {
+          btn.classList.toggle("selected", i === idx);
+        });
+      }
+    }
+
+    /* ============================================================
+       VERIFICADOR DE CEP (VIACEP)
+       ============================================================ */
+    async function validarCEP() {
+      const input = document.getElementById("cepEntrega");
+      const status = document.getElementById("cepStatus");
+      if (!input || !status) return;
+
+      const cep = input.value.replace(/\D/g, "");
+      if (cep.length !== 8) {
+        status.className = "cep-status erro";
+        status.textContent = "Digite um CEP válido com 8 números.";
+        return;
+      }
+
+      status.className = "cep-status";
+      status.textContent = "Consultando CEP…";
+
+      try {
+        const r = await fetch("https://viacep.com.br/ws/" + cep + "/json/");
+        const d = await r.json();
+        if (d.erro) throw new Error("CEP não encontrado");
+
+        status.className = "cep-status ok";
+        status.textContent = `✅ Entregamos em ${d.localidade} - ${d.uf}! Envio seguro para todo o Brasil.`;
+      } catch (_) {
+        status.className = "cep-status erro";
+        status.textContent = "Não foi possível localizar esse CEP. Confira os números.";
+      }
+    }
+
+    /* ============================================================
+       MENU LATERAL, CARRINHO, BUSCA, HERO & TECLADO
+       ============================================================ */
     function abrirMenu() {
       sideMenu.classList.add("open");
       menuBackdrop.classList.add("open");
@@ -1861,280 +3762,83 @@ filtrados.forEach(produto => {
     cartBackdrop.addEventListener("click", fecharCarrinho);
 
     document.getElementById("sendOrder").addEventListener("click", enviarPedido);
+    document.getElementById("whatsappFloat").href = whatsappUrl(whatsappMessage);
+
+    clearFiltersBtn.addEventListener("click", limparFiltros);
+
+    buscaInput.addEventListener("input", () => {
+      paginaAtual = 1;
+      renderProducts();
+    });
+
+    ordenarSelect.addEventListener("change", () => {
+      paginaAtual = 1;
+      renderProducts();
+    });
+
+    document.getElementById("cepEntrega").addEventListener("input", e => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 8);
+      if (v.length > 5) v = v.slice(0, 5) + "-" + v.slice(5);
+      e.target.value = v;
+    });
+
+    document.getElementById("cepEntrega").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        validarCEP();
+      }
+    });
 
     document.querySelectorAll(".side-menu a").forEach(link => {
       link.addEventListener("click", () => {
         const categoria = link.dataset.category;
-
         if (categoria) {
-          currentCategory = categoria;
-          document.querySelectorAll(".category-btn").forEach(b => {
-            b.classList.toggle("active", b.dataset.category === categoria);
-          });
-          renderProducts();
-          document.getElementById("produtos")?.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-          });
+          selecionarCategoria(categoria, true);
         }
-
         fecharMenu();
       });
     });
 
-    document.querySelectorAll(".category-btn").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".category-btn").forEach(b => b.classList.remove("active"));
-        button.classList.add("active");
-        currentCategory = button.dataset.category;
-        renderProducts();
-      });
-    });
-
-    document.getElementById("whatsappFloat").href = whatsappUrl(whatsappMessage);
-    document.getElementById("customSend").addEventListener("click", () => {
-      const ideia = document.getElementById("customIdea").value.trim();
-      const tamanho = document.getElementById("customSize").value;
-
-      if (!ideia) {
-        alert("Escreva primeiro o que você gostaria de criar.");
-        document.getElementById("customIdea").focus();
-        return;
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        fecharImagem({ target: document.getElementById("imageModal") });
+        fecharDetalhesProduto();
+        fecharCarrinho();
+        fecharMenu();
       }
-
-      const mensagem =
-        `Olá! Vim pelo site da Magik Ink e quero criar um produto personalizado.%0A%0A` +
-        `Minha ideia: ${encodeURIComponent(ideia)}%0A` +
-        `Tamanho desejado: ${encodeURIComponent(tamanho)}%0A%0A` +
-        `Gostaria de saber se vocês conseguem fazer e qual seria o valor.`;
-
-      window.open("https://wa.me/" + WHATSAPP + "?text=" + mensagem, "_blank");
     });
 
-    /* ============================================================
-       EFEITO DE ROLAGEM DA PRIMEIRA TELA
-
-       O "MAGIK INK" começa enorme no centro.
-       Ao rolar, ele sobe e diminui.
-       A logo de fundo também sobe/diminui e perde intensidade.
-       ============================================================ */
-
-    const hero = document.querySelector(".hero");
+    /* Efeito de rolagem da primeira tela */
     const heroContent = document.getElementById("heroContent");
     const heroLogo = document.getElementById("heroLogo");
+    const topbarBrand = document.getElementById("topbarBrand");
 
     function atualizarHero() {
       const scroll = Math.min(window.scrollY, window.innerHeight);
       const progresso = scroll / window.innerHeight;
 
       heroContent.style.transform =
-        `translateY(${-progresso * 48}vh) scale(${1 - progresso * .58})`;
-
-      heroContent.style.opacity = String(Math.max(.15, 1 - progresso * 1.15));
+        `translateY(${-progresso * 45}vh) scale(${1 - progresso * .52})`;
+      heroContent.style.opacity = String(Math.max(.12, 1 - progresso * 1.15));
 
       heroLogo.style.transform =
-        `translateY(${-progresso * 15}vh) scale(${1.05 - progresso * .08})`;
-
+        `translateY(${-progresso * 14}vh) scale(${1.05 - progresso * .08})`;
       heroLogo.style.opacity = String(Math.max(.07, .24 - progresso * .17));
+
+      topbarBrand.classList.toggle("visible", window.scrollY > window.innerHeight * 0.45);
     }
 
     window.addEventListener("scroll", atualizarHero, { passive: true });
-    atualizarHero();
 
+    /* ============================================================
+       INICIALIZAÇÃO
+       ============================================================ */
+    inicializarPersonalizacao();
+    renderDestaques();
+    renderCategorias();
     renderProducts();
     atualizarCarrinho();
+    atualizarHero();
   </script>
-
-
-
-
-<script>
-/* ============================================================
-   MAGIK INK — UPGRADES
-   Busca, ordenação, 20 por página, detalhes, favoritos e CEP/SP
-   ============================================================ */
-(function(){
-  const PAGE_SIZE = 20;
-  let paginaAtual = 1;
-  let favoritos = JSON.parse(localStorage.getItem("magikInkFavoritos") || "[]");
-
-  const byId = id => document.getElementById(id);
-
-  function obterProdutos(){
-    if (Array.isArray(window.produtos)) return window.produtos;
-    try { if (typeof produtos !== "undefined" && Array.isArray(produtos)) return produtos; } catch(e){}
-    return [];
-  }
-
-  function textoProduto(p){
-    return ((p.nome||p.name||"") + " " + (p.categoria||p.category||"") + " " + (p.descricao||p.description||"")).toLowerCase();
-  }
-
-  function precoProduto(p){
-    return Number(p.preco ?? p.price ?? 0) || 0;
-  }
-
-  function aplicarFiltros(lista){
-    const busca = (byId("buscaProduto")?.value || "").trim().toLowerCase();
-    const ordem = byId("ordenarProdutos")?.value || "padrao";
-    let r = lista.filter(p => !busca || textoProduto(p).includes(busca));
-
-    if(ordem==="menor") r.sort((a,b)=>precoProduto(a)-precoProduto(b));
-    if(ordem==="maior") r.sort((a,b)=>precoProduto(b)-precoProduto(a));
-    if(ordem==="az") r.sort((a,b)=>(a.nome||a.name||"").localeCompare(b.nome||b.name||"","pt-BR"));
-    if(ordem==="za") r.sort((a,b)=>(b.nome||b.name||"").localeCompare(a.nome||a.name||"","pt-BR"));
-    return r;
-  }
-
-  function renderPaginacao(total){
-    let p = byId("paginacaoMagik");
-    if(!p){
-      p = document.createElement("div");
-      p.id="paginacaoMagik";
-      p.className="paginacao";
-      const grid = document.querySelector("#productGrid,.produtos-grid,.products-grid,.grid-produtos");
-      if(grid) grid.parentNode.insertBefore(p,grid.nextSibling);
-    }
-    const paginas = Math.max(1,Math.ceil(total/PAGE_SIZE));
-    paginaAtual = Math.min(paginaAtual,paginas);
-    p.innerHTML = `
-      <button ${paginaAtual<=1?"disabled":""} onclick="window.magikPagina(-1)">‹</button>
-      <span class="pagina-info">Página ${paginaAtual} de ${paginas}</span>
-      <button ${paginaAtual>=paginas?"disabled":""} onclick="window.magikPagina(1)">›</button>
-    `;
-  }
-
-  window.magikPagina = function(delta){
-    paginaAtual += delta;
-    if(typeof window.renderProducts === "function") window.renderProducts();
-    else if(typeof renderProducts === "function") renderProducts();
-    window.scrollTo({top:(byId("produtos")||byId("productGrid")||document.body).offsetTop-80,behavior:"smooth"});
-  };
-
-  function instalarControles(){
-    byId("buscaProduto")?.addEventListener("input",()=>{paginaAtual=1; if(typeof renderProducts==="function") renderProducts();});
-    byId("ordenarProdutos")?.addEventListener("change",()=>{paginaAtual=1; if(typeof renderProducts==="function") renderProducts();});
-  }
-
-  // Make a helper available for a modified renderer without replacing the user's product data.
-  window.magikGetPage = function(lista){
-    const filtrados = aplicarFiltros(lista);
-    renderPaginacao(filtrados.length);
-    const inicio=(paginaAtual-1)*PAGE_SIZE;
-    return filtrados.slice(inicio,inicio+PAGE_SIZE);
-  };
-
-  window.magikResetPage=function(){paginaAtual=1;};
-
-  // Favorites
-  window.toggleFavorito=function(id){
-    id=String(id);
-    const i=favoritos.indexOf(id);
-    if(i>=0) favoritos.splice(i,1); else favoritos.push(id);
-    localStorage.setItem("magikInkFavoritos",JSON.stringify(favoritos));
-    document.querySelectorAll('[data-fav-id="'+id+'"]').forEach(b=>{
-      b.textContent=favoritos.includes(id)?"♥":"♡";
-    });
-  };
-  window.isFavorito=id=>favoritos.includes(String(id));
-
-  // Product details modal, created only when requested.
-  window.abrirDetalhesProduto=function(id){
-    const lista=obterProdutos();
-    const p=lista.find(x=>String(x.id)===String(id));
-    if(!p) return;
-    let m=byId("modalDetalhesMagik");
-    if(!m){
-      m=document.createElement("div");
-      m.id="modalDetalhesMagik";m.className="modal-produto";
-      m.innerHTML='<div class="modal-produto-card"><button class="fechar-modal-produto" onclick="fecharDetalhesProduto()">×</button><div id="conteudoDetalhesMagik"></div></div>';
-      m.addEventListener("click",e=>{if(e.target===m) fecharDetalhesProduto()});
-      document.body.appendChild(m);
-    }
-    const nome=p.nome||p.name||"Produto";
-    const img=p.imagem||p.image||p.img||"";
-    const desc=p.descricao||p.description||"Personalizado pela Magik Ink.";
-    const preco=precoProduto(p);
-    byId("conteudoDetalhesMagik").innerHTML=`
-      ${img?`<img src="${img}" alt="${nome}" loading="lazy" decoding="async">`:""}
-      <h2>${nome}</h2>
-      <p>${desc}</p>
-      <strong>R$ ${preco.toFixed(2).replace(".",",")}</strong>
-    `;
-    m.classList.add("aberto");
-  };
-  window.fecharDetalhesProduto=function(){byId("modalDetalhesMagik")?.classList.remove("aberto")};
-
-  // CEP: verifica apenas o estado. Não solicita endereço.
-  window.validarCEP=async function(){
-    const input=byId("cepEntrega"), status=byId("cepStatus");
-    if(!input||!status) return;
-    const cep=input.value.replace(/\D/g,"");
-
-    if(cep.length!==8){
-      status.className="cep-status erro";
-      status.textContent="Digite um CEP válido com 8 números.";
-      return;
-    }
-
-    status.className="cep-status";
-    status.textContent="Consultando CEP…";
-
-    try{
-      const r=await fetch("https://viacep.com.br/ws/"+cep+"/json/");
-      const d=await r.json();
-
-      if(d.erro) throw new Error("CEP não encontrado");
-
-      if(d.uf!=="SP"){
-        status.className="cep-status erro";
-        status.textContent="❌ Ainda não entregamos neste estado.";
-        return;
-      }
-
-      status.className="cep-status ok";
-      status.textContent="✅ Entregamos no seu estado (São Paulo).";
-    }catch(e){
-      status.className="cep-status erro";
-      status.textContent="Não foi possível localizar esse CEP. Confira os números.";
-    }
-  };
-
-  // CEP formatting
-  document.addEventListener("input",e=>{
-    if(e.target?.id==="cepEntrega"){
-      let v=e.target.value.replace(/\D/g,"").slice(0,8);
-      if(v.length>5)v=v.slice(0,5)+"-"+v.slice(5);
-      e.target.value=v;
-    }
-  });
-
-  document.addEventListener("keydown",e=>{
-    if(e.key==="Escape") window.fecharDetalhesProduto?.();
-  });
-
-  document.addEventListener("DOMContentLoaded",()=>{
-    instalarControles();
-
-    // Lazy-load existing product images without rewriting their URLs.
-    document.querySelectorAll("img").forEach(img=>{
-      if(img.closest(".logo")) return;
-      if(!img.hasAttribute("loading")) img.setAttribute("loading","lazy");
-      if(!img.hasAttribute("decoding")) img.setAttribute("decoding","async");
-    });
-
-    // Give existing product cards useful actions where the card has a product id.
-    document.querySelectorAll("[data-id]").forEach(card=>{
-      const id=card.getAttribute("data-id");
-      if(!id || card.querySelector(".produto-acoes")) return;
-      const actions=document.createElement("div");
-      actions.className="produto-acoes";
-      actions.innerHTML=`<button class="btn-loja" onclick="abrirDetalhesProduto('${id}')">Ver detalhes</button><button class="btn-loja" data-fav-id="${id}" onclick="toggleFavorito('${id}')">${window.isFavorito(id)?"♥":"♡"}</button>`;
-      card.appendChild(actions);
-    });
-  });
-})();
-</script>
-
 </body>
 </html>
