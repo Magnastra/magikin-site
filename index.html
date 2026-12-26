@@ -56,6 +56,9 @@
     .footer-seo-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;margin:18px auto;max-width:900px}
     .footer-seo-links a,.footer-review a{color:#e0bd73;text-decoration:underline;text-underline-offset:3px}
     .footer-review{font-size:.88rem;color:#a9a9a9;margin-top:14px}
+    .skip-link{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 14px;background:#e0bd73;color:#080808;border-radius:8px;font-weight:700}
+    .skip-link:focus{top:12px}
+    a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e0bd73;outline-offset:3px}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
   <style>
@@ -1891,6 +1894,7 @@
 </head>
 
 <body>
+  <a class="skip-link" href="#inicio">Pular para o conteúdo</a>
 
   <!-- ============================================================
        BARRA SUPERIOR
