@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Transforme sua foto em uma referência visual de boneco chibi com vistas frontal, lateral e traseira.">
+  <title>Crie seu boneco chibi | Magik Ink</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Voltar à Magik Ink">
+      <span class="brand-symbol">✦</span>
+      <span>MAGIK INK <small>PERSONALIZADOS</small></span>
+    </a>
+    <a class="back-link" href="../index.html">Voltar à loja</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <p class="eyebrow">Da sua ideia para a realidade</p>
+      <h1>Sua foto, em versão <span>chibi.</span></h1>
+      <p>Envie uma fotografia e receba uma prancha de referência do seu personagem em três ângulos: frente, perfil e costas.</p>
+    </section>
+
+    <section class="workspace" aria-label="Gerador de boneco chibi">
+      <form class="panel form-panel" id="chibi-form">
+        <div class="step-heading">
+          <span class="step-number">01</span>
+          <div><h2>Envie sua foto</h2><p>Use uma imagem nítida e bem iluminada.</p></div>
+        </div>
+
+        <label class="upload-zone" id="upload-zone" for="photo-input">
+          <input id="photo-input" name="photo" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <span class="upload-symbol" aria-hidden="true">↑</span>
+          <strong id="upload-title">Escolha ou arraste uma foto</strong>
+          <span class="muted" id="upload-hint">JPG, PNG ou WEBP · até 8 MB</span>
+          <img id="source-preview" class="source-preview" alt="Prévia da foto selecionada" hidden>
+        </label>
+        <button class="text-button" type="button" id="remove-photo" hidden>Remover foto</button>
+        <p class="field-error" id="photo-error" role="alert"></p>
+
+        <div class="step-heading second-step">
+          <span class="step-number">02</span>
+          <div><h2>Configure seu boneco</h2><p>Escolha a composição e o tamanho.</p></div>
+        </div>
+
+        <label class="field-label" for="composition">Composição</label>
+        <select id="composition" name="composition">
+          <option value="individual">Individual</option>
+          <option value="casal">Casal (2 pessoas)</option>
+          <option value="casal-pet">Casal + pet</option>
+          <option value="familia">Família (até 4 pessoas)</option>
+          <option value="familia-pet">Família + pet</option>
+        </select>
+
+        <label class="field-label" for="size">Tamanho pretendido</label>
+        <select id="size" name="size">
+          <option value="8">8 cm</option>
+          <option value="12">12 cm</option>
+          <option value="15" selected>15 cm</option>
+          <option value="20">20 cm</option>
+        </select>
+        <p class="field-help" id="size-help">O tamanho é usado como referência para a futura fabricação.</p>
+
+        <label class="field-label" for="base-name">Nome na base <span>(opcional)</span></label>
+        <input id="base-name" name="baseName" type="text" maxlength="30" placeholder="Ex.: Maria e João" autocomplete="off">
+
+        <label class="consent-row">
+          <input id="consent" type="checkbox" required>
+          <span>Tenho autorização para enviar esta foto e concordo com seu processamento pelo serviço de inteligência artificial para gerar a prévia.</span>
+        </label>
+
+        <button class="primary-button" id="generate-button" type="submit">
+          <span>Gerar minhas 3 vistas</span><span aria-hidden="true">→</span>
+        </button>
+        <p class="privacy-copy">A foto é enviada ao serviço de IA para gerar a imagem. A Magik Ink não mantém uma cópia da fotografia no servidor desta ferramenta. O limite inicial é de 2 gerações por endereço IP a cada 24 horas.</p>
+        <p class="field-error" id="form-error" role="alert"></p>
+      </form>
+
+      <section class="panel result-panel" aria-live="polite">
+        <div class="step-heading">
+          <span class="step-number">03</span>
+          <div><h2>Referências do personagem</h2><p>As três vistas aparecerão aqui.</p></div>
+        </div>
+
+        <div class="empty-state" id="empty-state">
+          <div class="empty-art" aria-hidden="true"><span>✦</span><span>◯</span><span>✦</span></div>
+          <h3>Seu personagem começa com uma foto.</h3>
+          <p>Depois da geração, você poderá conferir e baixar cada ângulo separadamente.</p>
+        </div>
+
+        <div class="loading-state" id="loading-state" hidden>
+          <div class="loader"></div>
+          <h3>Estamos criando seu personagem</h3>
+          <p id="loading-message">Analisando a foto e preparando as três vistas...</p>
+          <small>Isso pode levar um pouco. Não feche esta página.</small>
+        </div>
+
+        <div class="result-content" id="result-content" hidden>
+          <div class="result-banner">
+            <strong>Prévia gerada</strong>
+            <span>Referência visual para modelagem</span>
+          </div>
+          <div class="views-grid">
+            <article class="view-card">
+              <img id="view-front" alt="Vista frontal do boneco chibi">
+              <div><strong>Frente</strong><button type="button" data-download="front">Baixar PNG</button></div>
+            </article>
+            <article class="view-card">
+              <img id="view-side" alt="Vista lateral do boneco chibi">
+              <div><strong>Lateral</strong><button type="button" data-download="side">Baixar PNG</button></div>
+            </article>
+            <article class="view-card">
+              <img id="view-back" alt="Vista traseira do boneco chibi">
+              <div><strong>Costas</strong><button type="button" data-download="back">Baixar PNG</button></div>
+            </article>
+          </div>
+          <p class="reference-note">As imagens são referências artísticas. A IA pode interpretar ou completar detalhes que não aparecem na fotografia; confira as vistas antes de iniciar a modelagem.</p>
+          <div class="result-actions">
+            <button type="button" class="secondary-button" id="download-sheet">Baixar prancha completa</button>
+            <a class="primary-button whatsapp-button" id="whatsapp-link" href="https://wa.me/5511968739986" target="_blank" rel="noopener noreferrer">Conversar sobre meu boneco ↗</a>
+            <button type="button" class="text-button" id="new-generation">Gerar outra versão</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <p class="bottom-note">Magik Ink Personalizados · Atibaia · Envio para todo o Brasil</p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
