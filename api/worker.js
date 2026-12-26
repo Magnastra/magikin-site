@@ -133,8 +133,16 @@ export default {
 
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
+      const providerCode = payload?.error?.code || "";
+      const providerType = payload?.error?.type || "";
       const providerMessage = payload?.error?.message || "O serviço de geração recusou a solicitação.";
-      return json({ message: providerMessage.slice(0, 260) }, upstream.status === 429 ? 503 : 502, corsHeaders(matchedOrigin, matchedOrigin));
+      if (providerCode === "insufficient_quota" || providerCode === "billing_hard_limit_reached" || providerType === "insufficient_quota") {
+        return json({ message: "A conta da API de geração está sem créditos ou atingiu o limite de cobrança. É necessário adicionar crédito ou ajustar o limite de uso na plataforma da OpenAI. Nenhuma prévia foi descontada." }, 503, corsHeaders(matchedOrigin, matchedOrigin));
+      }
+      if (upstream.status === 429) {
+        return json({ message: "O serviço de geração está temporariamente no limite de uso. Aguarde um pouco e tente novamente. Nenhuma prévia foi descontada." }, 503, corsHeaders(matchedOrigin, matchedOrigin));
+      }
+      return json({ message: providerMessage.slice(0, 260) }, 502, corsHeaders(matchedOrigin, matchedOrigin));
     }
     const image = payload?.data?.[0]?.b64_json;
     if (!image) {
