@@ -118,7 +118,7 @@ export default {
     apiForm.append("size", "1536x1024");
     apiForm.append("quality", env.OPENAI_IMAGE_QUALITY || "high");
     apiForm.append("output_format", "png");
-    apiForm.append("image[]", photo, photo.name || "referencia.png");
+    apiForm.append("image", photo, photo.name || "referencia.png");
     apiForm.append("store", "false");
 
     let upstream;
