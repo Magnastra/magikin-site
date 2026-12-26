@@ -38,8 +38,9 @@ function buildPrompt(composition, size, baseName) {
   }[composition] || "a pessoa ou grupo da fotografia";
 
   return [
-    "Edite a fotografia enviada e transforme " + subjects + " em uma figura colecionável 3D estilo chibi, com cabeça proporcionalmente grande, corpo pequeno, formas suaves e acabamento de boneco físico de alta qualidade.",
-    "PRESERVE a identidade visual reconhecível das pessoas e do animal: formato geral do rosto, cabelo, tom de pele, óculos, barba, roupa, cores, acessórios e características marcantes visíveis. Não invente pessoas extras. Não remova integrantes.",
+    "Edite a fotografia enviada e transforme " + subjects + " em uma figura colecionável 3D estilo chibi, com cabeça proporcionalmente grande, corpo pequeno, formas suaves e acabamento de boneco físico de alta qualidade, semelhante a um brinquedo 3D estilizado de produção artesanal.",
+    "PRESERVE a identidade visual reconhecível das pessoas e do animal: formato geral do rosto, cabelo, tom de pele, óculos, barba, roupa, cores principais, acessórios e características marcantes visíveis. Não invente pessoas extras. Não remova integrantes.",
+    "IMPORTANTE PARA IMPRESSÃO 3D: use áreas de cor bem definidas, chapadas e separadas, com uma paleta simples e econômica. Evite misturar muitas cores na mesma peça, degradês, transições suaves de cor, estampas minúsculas, texturas complexas, manchas multicoloridas e detalhes excessivamente finos. Agrupe tons semelhantes em uma única cor sempre que isso não prejudicar o reconhecimento da pessoa. Preserve as cores predominantes da roupa e dos acessórios, mas simplifique padrões e pequenos detalhes. O resultado deve ser visualmente limpo e viável para produzir com poucas trocas de filamento.",
     "Crie UMA ÚNICA PRANCHA DE REFERÊNCIA horizontal, com exatamente três painéis verticais de mesma largura, alinhados lado a lado, mostrando o MESMO boneco/grupo, com escala, pose-base, roupa, materiais, cores e proporções consistentes.",
     "PAINEL ESQUERDO: vista frontal ortográfica, personagem olhando para frente.",
     "PAINEL CENTRAL: vista lateral ortográfica de perfil exato de 90 graus, mostrando claramente a profundidade do rosto e do corpo.",
