@@ -97,7 +97,12 @@ export default {
     }
 
     const clientIp = request.headers.get("CF-Connecting-IP") || "unknown-client";
-    const currentMonth = new Date().toISOString().slice(0, 7);
+    const monthParts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Sao_Paulo",
+      year: "numeric",
+      month: "2-digit"
+    }).formatToParts(new Date());
+    const currentMonth = monthParts.find(p => p.type === "year").value + "-" + monthParts.find(p => p.type === "month").value;
     const key = "preview:" + currentMonth + ":" + await sha256(clientIp);
     let used = 0;
     try {
