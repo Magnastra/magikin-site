@@ -6,11 +6,11 @@
 
   const WHATSAPP = "5511968739986";
   const PRICE_OPTIONS = {
-    individual: { "8": 49.90, "12": 74.90, "15": 99.90, "20": 149.90 },
-    casal: { "15": 179.90 },
-    "casal-pet": { "15": 209.90 },
-    familia: { "15": 259.90 },
-    "familia-pet": { "15": 289.90 }
+    individual: { "8": 54.90, "12": 79.90, "15": 104.90, "20": 154.90 },
+    casal: { "15": 184.90 },
+    "casal-pet": { "15": 214.90 },
+    familia: { "15": 264.90 },
+    "familia-pet": { "15": 294.90 }
   };
   const COMPOSITION_LABELS = {
     individual: "Individual", casal: "Casal", "casal-pet": "Casal + pet",
@@ -170,7 +170,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         if (response.status === 429) {
-          throw new Error(result.message || "Você já utilizou as duas prévias gratuitas das últimas 24 horas.");
+          throw new Error(result.message || "Você já utilizou as 3 gerações disponíveis neste mês para este endereço IP.");
         }
         throw new Error(result.message || "Não foi possível gerar a imagem. Tente novamente em instantes.");
       }
