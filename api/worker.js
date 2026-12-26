@@ -1,6 +1,6 @@
 const MAX_FILE_SIZE = 8 * 1024 * 1024;
-const WINDOW_MS = 24 * 60 * 60 * 1000;
-const MAX_PREVIEWS = 2;
+const GENERATOR_ENABLED = false; // Ative para true somente depois de adicionar créditos à API.
+const MAX_PREVIEWS_PER_MONTH = 3;
 
 function corsHeaders(origin, allowedOrigin) {
   return {
@@ -68,6 +68,9 @@ export default {
     if (origin && !allowed.includes(origin)) {
       return json({ message: "Origem não autorizada." }, 403);
     }
+    if (!GENERATOR_ENABLED) {
+      return json({ message: "O gerador Chibi está temporariamente fechado enquanto a Magik Ink prepara os créditos de geração. Em breve estará disponível novamente." }, 503, corsHeaders(matchedOrigin, matchedOrigin));
+    }
     if (!env.OPENAI_API_KEY) {
       return json({ message: "A chave do serviço de geração ainda não foi configurada." }, 503, corsHeaders(matchedOrigin, matchedOrigin));
     }
@@ -94,20 +97,17 @@ export default {
     }
 
     const clientIp = request.headers.get("CF-Connecting-IP") || "unknown-client";
-    const key = "preview:" + await sha256(clientIp);
-    const now = Date.now();
-    let timestamps = [];
+    const currentMonth = new Date().toISOString().slice(0, 7);
+    const key = "preview:" + currentMonth + ":" + await sha256(clientIp);
+    let used = 0;
     try {
-      timestamps = JSON.parse((await env.PREVIEW_LIMITS.get(key)) || "[]");
+      used = Number.parseInt((await env.PREVIEW_LIMITS.get(key)) || "0", 10) || 0;
     } catch {
-      timestamps = [];
+      used = 0;
     }
-    timestamps = timestamps.filter(t => Number.isFinite(t) && now - t < WINDOW_MS);
-    if (timestamps.length >= MAX_PREVIEWS) {
-      const oldest = Math.min(...timestamps);
-      const retryMinutes = Math.max(1, Math.ceil((WINDOW_MS - (now - oldest)) / 60000));
+    if (used >= MAX_PREVIEWS_PER_MONTH) {
       return json({
-        message: "As duas prévias gratuitas deste endereço já foram utilizadas. Tente novamente em aproximadamente " + retryMinutes + " minutos ou fale com a Magik Ink pelo WhatsApp.",
+        message: "Este endereço já utilizou as 3 gerações disponíveis neste mês. O limite será renovado no próximo mês.",
         remaining: 0
       }, 429, corsHeaders(matchedOrigin, matchedOrigin));
     }
@@ -149,9 +149,9 @@ export default {
       return json({ message: "O serviço não retornou uma imagem. Tente novamente." }, 502, corsHeaders(matchedOrigin, matchedOrigin));
     }
 
-    // A foto não é gravada no KV. Somente o hash do IP e os horários de uso ficam registrados por 24h.
-    timestamps.push(now);
-    await env.PREVIEW_LIMITS.put(key, JSON.stringify(timestamps), { expirationTtl: 86400 });
-    return json({ image, mimeType: "image/png", remaining: MAX_PREVIEWS - timestamps.length }, 200, corsHeaders(matchedOrigin, matchedOrigin));
+    // A foto não é gravada no KV. Somente o hash do IP e o contador mensal ficam registrados.
+    used += 1;
+    await env.PREVIEW_LIMITS.put(key, String(used), { expirationTtl: 60 * 60 * 24 * 40 });
+    return json({ image, mimeType: "image/png", remaining: MAX_PREVIEWS_PER_MONTH - used }, 200, corsHeaders(matchedOrigin, matchedOrigin));
   }
 };
