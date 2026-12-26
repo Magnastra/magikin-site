@@ -224,7 +224,9 @@
     const file = e.dataTransfer.files[0];
     if (file) setPhoto(file);
   });
-  form.addEventListener("submit", generate);
+  // A geração só pode começar pelo clique explícito no botão; selecionar uma foto nunca envia o formulário.
+  generateButton.type = "button";
+  generateButton.addEventListener("click", generate);
 
   document.querySelectorAll("[data-download]").forEach(button => {
     button.addEventListener("click", () => {
