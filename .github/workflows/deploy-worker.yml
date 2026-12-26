@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - feature/chibi-turnaround-generator
       - main
     paths:
       - "api/**"
-      - ".github/workflows/deploy-worker.yml"
 
 jobs:
   deploy:
@@ -19,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Deploy Worker
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
