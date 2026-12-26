@@ -1,9 +1,8 @@
 (() => {
   "use strict";
 
-  // Depois de publicar o Worker, informe aqui a URL completa do endpoint.
-  // Exemplo: https://api.magikink.com.br/api/generate
-  const API_URL = "CONFIGURAR_URL_DO_WORKER";
+  // Endpoint do Worker Cloudflare da Magik Ink.
+  const API_URL = "https://solitary-hill-ff4e.evertongoncalvespereira123.workers.dev/";
 
   const WHATSAPP = "5511968739986";
   const PRICE_OPTIONS = {
