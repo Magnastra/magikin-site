@@ -1,3 +1,4 @@
+# Deploy configuration for the Magik Ink image-generation Worker.
 name = "solitary-hill-ff4e"
 main = "worker.js"
 compatibility_date = "2026-12-26"
