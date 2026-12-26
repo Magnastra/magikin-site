@@ -9,4 +9,4 @@ ALLOWED_ORIGINS = "https://magikink.com.br,https://www.magikink.com.br,http://lo
 
 [[kv_namespaces]]
 binding = "PREVIEW_LIMITS"
-id = "SUBSTITUIR_PELO_ID_DO_KV"
+id = "8aad6764a21b4183b0749c08895f41bb"
